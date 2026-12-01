@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Curated gallery with 10 editorial plates in a dynamic asymmetric exhibition layout and lightbox inspector for IMD318." />
+  <title>SYUHADA | Gallery — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: calc(15px * var(--font-scale)); }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover, .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 20px; list-style: none; flex-wrap: wrap; }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after, .nav-group a.active::after { width: 100%; }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .gallery-hero {
+      background: linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 56px 5% 42px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .gal-container { max-width: 1140px; margin: 0 auto; }
+
+    .page-title-block { text-align: center; }
+
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .page-lead-sub {
+      max-width: 660px;
+      margin: 10px auto 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .filter-btn {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--ink-dark);
+      padding: 7px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .filter-btn:hover, .filter-btn.active-filter {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    .exhibition-wall {
+      padding: 60px 5% 84px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(216, 180, 183, 0.2), transparent 40%),
+        radial-gradient(circle at 88% 72%, rgba(85, 103, 107, 0.12), transparent 45%),
+        var(--cream-bg);
+    }
+
+    /* Asymmetric 10-Plate Collage Grid */
+    .collage-10-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .plate-10-card {
+      grid-column: span 4;
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 13px 13px 18px;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(33, 36, 38, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .plate-10-card:hover {
+      transform: translateY(-7px) rotate(0deg) !important;
+      box-shadow: 0 22px 40px rgba(85, 103, 107, 0.18);
+      border-color: var(--slate-dark);
+      z-index: 4;
+    }
+
+    .plate-10-card.arch-frame {
+      border-radius: 140px 140px 12px 12px;
+      padding-top: 16px;
+    }
+
+    .plate-10-card.arch-frame .plate-10-img {
+      border-radius: 126px 126px 6px 6px;
+    }
+
+    .plate-10-card.polaroid-frame {
+      padding-bottom: 24px;
+      border-bottom: 4px solid var(--blush-main);
+    }
+
+    .plate-10-card.tilt-l { transform: rotate(-1.4deg); }
+    .plate-10-card.tilt-r { transform: rotate(1.4deg); margin-top: 12px; }
+
+    .plate-10-card.wide-plate {
+      grid-column: span 6;
+    }
+
+    .plate-10-card.wide-plate .plate-10-img img { height: 255px; }
+
+    .plate-10-img {
+      overflow: hidden;
+      background: var(--cream-bg);
+      margin-bottom: 12px;
+    }
+
+    .plate-10-img img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .plate-10-card:hover .plate-10-img img { transform: scale(1.04); }
+
+    .plate-10-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .plate-10-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .plate-10-sub { font-size: 0.76rem; color: var(--ink-muted); }
+
+    .wall-quote-banner {
+      grid-column: span 6;
+      background: linear-gradient(135deg, var(--slate-dark) 0%, #445559 100%);
+      color: var(--white);
+      padding: 28px 30px;
+      border: 1px solid var(--taupe-border);
+      border-left: 5px solid var(--blush-soft);
+      align-self: center;
+      box-shadow: 0 16px 32px rgba(33, 36, 38, 0.12);
+    }
+
+    .wall-quote-banner p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .wall-quote-banner span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(33, 36, 38, 0.84);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 5%;
+    }
+
+    .lightbox-overlay.open { display: flex; }
+
+    .lightbox-card {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--blush-soft);
+      border-top: 5px solid var(--blush-main);
+      max-width: 900px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--taupe-border);
+    }
+
+    .lightbox-body { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
+
+    .lightbox-img-box { border: 1px solid var(--blush-main); padding: 7px; background: var(--cream-bg); }
+    .lightbox-img-box img { width: 100%; max-height: 430px; object-fit: cover; display: block; }
+
+    .lightbox-title { font-family: var(--font-serif); font-size: 2rem; font-weight: 500; margin-bottom: 6px; }
+    .lightbox-cat { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--slate-dark); font-weight: 600; margin-bottom: 12px; }
+    .lightbox-desc { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .page-nav-strip {
+      background-color: var(--blush-main);
+      padding: 20px 5%;
+      border-top: 1px solid var(--taupe-border);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .page-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-step-link {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-dark);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+    }
+
+    .site-footer {
+      background-color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 5% 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .site-footer a { color: var(--blush-soft); text-decoration: none; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 900px) {
+      .plate-10-card, .plate-10-card.wide-plate, .wall-quote-banner {
+        grid-column: span 12;
+        transform: none !important;
+        margin-top: 0 !important;
+      }
+      .lightbox-body, .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <div class="utility-strip">
+    <div>
+      <strong id="greetingText">Welcome</strong> &mdash;
+      <span id="liveClock">Loading clock...</span>
+    </div>
+    <div class="utility-controls">
+      <button type="button" id="btnEn" class="util-btn active-lang" onclick="setLanguage('en')">ENG</button>
+      <button type="button" id="btnBm" class="util-btn" onclick="setLanguage('bm')">BM</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(0.08)">A+</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(-0.08)">Aa-</button>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <ul class="nav-group">
+        <li><a href="index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="biodata.html" data-i18n="navBiodata">Biodata</a></li>
+        <li><a href="education.html" data-i18n="navEducation">Education</a></li>
+      </ul>
+
+      <a href="index.html" class="brand-logo">
+                SYUHADA
+
+        <span class="brand-sub" data-i18n="brandSub">IMD318 Personal Website</span>
+      </a>
+
+      <ul class="nav-group">
+        <li><a href="experience.html" data-i18n="navExperience">Experience</a></li>
+        <li><a href="family.html" data-i18n="navFamily">Family</a></li>
+        <li><a href="gallery.html" class="active" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="top-marquee" aria-label="Announcements">
+    <div class="marquee-track">
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="gallery-hero">
+      <div class="gal-container">
+        <div class="page-title-block">
+          <div class="page-kicker" data-i18n="galKicker">Visual Archive Photos &bull; IMD318</div>
+          <h1 class="page-main-title" data-i18n="galMainTitle">Gallery</h1>
+          <p class="page-lead-sub" data-i18n="galLead">
+            Some moments deserve a place to stay forever. Its just ordinary days, but cames with extraordinary memories.
+          </p>
+
+          <div class="filter-toolbar" role="group" aria-label="Gallery Category Filter">
+            <button type="button" class="filter-btn active-filter" data-filter="all" onclick="filterPlates('all', this)" data-i18n="fltAll">All (10)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibition-wall">
+      <div class="gal-container">
+        <div class="collage-10-grid" id="collage10Grid"></div>
+      </div>
+    </section>
+
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="if(event.target===this)closeLightbox()">
+      <div class="lightbox-card">
+        <div class="lightbox-top">
+          <span class="plate-10-meta" style="margin-bottom:0;" id="lbPlateCode">PLATE 01 / 10</span>
+          <div class="utility-controls">
+            <button type="button" class="util-btn" onclick="stepLightbox(-1)" data-i18n="lbPrev">&larr; Prev</button>
+            <button type="button" class="util-btn" onclick="stepLightbox(1)" data-i18n="lbNext">Next &rarr;</button>
+            <button type="button" class="util-btn" onclick="closeLightbox()" data-i18n="lbClose">Close</button>
+          </div>
+        </div>
+
+        <div class="lightbox-body">
+          <div class="lightbox-img-box">
+            <img id="lbImage" src="" alt="Expanded gallery image" />
+          </div>
+          <div>
+            <div class="lightbox-cat" id="lbCategory">CATEGORY</div>
+            <h3 class="lightbox-title" id="lbTitle">Plate Title</h3>
+            <p class="lightbox-desc" id="lbDesc">Plate description.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav-strip">
+      <div class="page-nav-inner">
+        <a href="family.html" class="page-step-link" data-i18n="prevPage">&larr; Previous Page: Family</a>
+        <a href="#top" class="page-step-link" data-i18n="backToTop">&uarr; Back to Top</a>
+        <a href="contact.html" class="page-step-link" data-i18n="nextPage">Next Page: Contact &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4 data-i18n="footerRespTitle">Statement of Responsibility</h4>
+        <p data-i18n="footerRespText">
+          This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. 
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerAuthTitle">Author &amp; Dates</h4>
+        <p>
+           <a href="mailto:2024694994@student.uitm.edu.my">2024694994@student.uitm.edu.my</a><br />
+          <span data-i18n="createdLabel">Created:</span> Nov 2026 &bull;
+          <span data-i18n="updatedLabel">Updated:</span> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyrightYear">2026</span> Nurul Syuhada.</span>
+      <span>Notepad++ &bull; IMD318</span>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = "en";
+    let currentFontScale = 1;
+    let currentFilter = "all";
+    let lightboxIndex = 0;
+
+    // Strictly 9 gallery photos
+    const tenPlates = [
+      {
+        code: "CUTE PICTURE 01",
+        titleEn: "Highschool Memories", titleBm: "Memori Sekolah Menengah",
+        cardClass: "arch-frame tilt-l",
+        img: "pis.jfif"
+      },
+      {
+        code: "CUTE PICTURE 02",
+        titleEn: "Family Picture", titleBm: "Gambar Keluarga",
+        cardClass: "polaroid-frame tilt-r",
+        img: "uitm.jfif"
+      },
+      {
+        code: "CUTE PICTURE 03", 
+        titleEn: "Wedding Day", titleBm: "Hari Perkahwinan",
+        cardClass: "tilt-l",
+        img: "biru.jfif"
+      },
+      {
+        code: "CUTE PICTURE 04", 
+        titleEn: "Beautiful Accessories", titleBm: "Aksesori Cantik",
+        cardClass: "wide-plate tilt-l",
+        img: "pasar seni.jfif"
+      },
+      {
+        code: "CUTE PICTURE 05", 
+        titleEn: "Aesthetic Cafe Shop", titleBm: "Kedai Kafe Estetik",
+        cardClass: "wide-plate tilt-r",
+        img: "sparkling.jfif"
+      },
+      {
+        code: "CUTE PICTURE 06",
+        titleEn: "Productive Activity", titleBm: "Aktiviti Produktif",
+        cardClass: "arch-frame tilt-l",
+        img: "si bising.jfif"
+      },
+      {
+        code: "CUTE PICTURE 07",
+        titleEn: "Highschool Bestfriends", titleBm: "Kawan Baik Sekolah Menengah",
+        cardClass: "polaroid-frame tilt-r",
+        img: "kfry.jfif"
+      },
+      {
+        code: "CUTE PICTURE 08", 
+        titleEn: "Weekend Outing", titleBm: "Berjalan Hujung Minggu",
+        cardClass: "tilt-l",
+        img: "muar.jfif"
+      },
+      {
+        code: "CUTE PICTURE 09", 
+        titleEn: "Outreach Program Event", titleBm: "Program Outreach",
+        cardClass: "arch-frame tilt-r",
+        img: "ungu.jfif"
+      },
+    ];
+
+    const translations = {
+      en: {
+        navHome: "Home", navBiodata: "Biodata", navEducation: "Education",
+        navExperience: "Experience", navFamily: "Family", navGallery: "Gallery", navContact: "Contact",
+        brandSub: "IMD318 Personal Editorial",
+        marquee1: "Gallery Collection &bull; 10 Curated Asymmetric Plates",
+        marquee2: "Arches, Polaroids &amp; Wide Frames &bull; Tap Any Photo to Inspect",
+        marquee3: "Hand-Coded in Notepad++ for IMD318 Individual Project",
+        galKicker: "Visual Archive &bull; IMD318", galMainTitle: "Gallery",
+        galLead: "Ten carefully selected visual plates arranged in an asymmetric editorial collage—mixing arch frames, polaroids, and wide shots.",
+        fltAll: "All (10)", fltEditorial: "Editorial &amp; Styling", fltCampus: "Campus &amp; Projects", fltEveryday: "Everyday &amp; Outings",
+        lbPrev: "&larr; Prev", lbNext: "Next &rarr;", lbClose: "Close",
+        prevPage: "&larr; Previous Page: Family", backToTop: "&uarr; Back to Top", nextPage: "Next Page: Contact &rarr;",
+        footerRespTitle: "Statement of Responsibility",
+        footerRespText: "This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. Created without ready-made templates.",
+        footerAuthTitle: "Author &amp; Dates", createdLabel: "Created:", updatedLabel: "Updated:"
+      },
+      bm: {
+        navHome: "Utama", navBiodata: "Biodata", navEducation: "Pendidikan",
+        navExperience: "Pengalaman", navFamily: "Keluarga", navGallery: "Galeri", navContact: "Hubungi",
+        brandSub: "Arkib Peribadi IMD318",
+        marquee1: "Koleksi Galeri &bull; 10 Bingkai Kolaj Asimetri Pilihan",
+        marquee2: "Bingkai Kubah, Polaroid &amp; Lebar &bull; Tekan Gambar Untuk Lihat Penuh",
+        marquee3: "Dikodkan Sendiri dalam Notepad++ untuk Projek Individu IMD318",
+        galKicker: "Arkib Visual &bull; IMD318", galMainTitle: "Galeri",
+        galLead: "Sepuluh bingkai visual pilihan dalam susunan kolaj editorial asimetri—menggabungkan kubah, polaroid, dan bingkai lebar.",
+        fltAll: "Semua (10)", fltEditorial: "Editorial &amp; Gaya", fltCampus: "Kampus &amp; Projek", fltEveryday: "Harian &amp; Bersiar",
+        lbPrev: "&larr; Sebelum", lbNext: "Seterusnya &rarr;", lbClose: "Tutup",
+        prevPage: "&larr; Halaman Sebelumnya: Keluarga", backToTop: "&uarr; Kembali ke Atas", nextPage: "Halaman Seterusnya: Hubungi &rarr;",
+        footerRespTitle: "Pernyataan Tanggungjawab",
+        footerRespText: "Laman web peribadi ini ditulis dan diselenggara oleh <strong>Nurul Syuhada binti Mohd Ashari</strong> untuk <strong>Projek Individu IMD318</strong>. Dibina tanpa menggunakan templat siap.",
+        footerAuthTitle: "Penulis &amp; Tarikh", createdLabel: "Dicipta:", updatedLabel: "Dikemas kini:"
+      }
+    };
+
+    function renderTenCollage() {
+      const grid = document.getElementById("collage10Grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      const isBm = currentLang === "bm";
+      let shown = 0;
+
+      tenPlates.forEach((plate, idx) => {
+        if (currentFilter !== "all" && plate.cat !== currentFilter) return;
+
+        if (shown === 5) {
+          const quoteCard = document.createElement("div");
+          quoteCard.className = "wall-quote-banner";
+          quoteCard.innerHTML = isBm
+            ? `<p>“Sepuluh bingkai, sepuluh cerita kecil yang disusun agar tetap ringkas dan berjiwa.”</p><span>Koleksi 10 Gambar &bull; Nurul Syuhada</span>`
+            : `<p>“Ten frames, ten quiet moments arranged to stay uncluttered and full of character.”</p><span>10-Plate Archive &bull; Nurul Syuhada</span>`;
+          grid.appendChild(quoteCard);
+        }
+
+        const card = document.createElement("article");
+        card.className = `plate-10-card ${plate.cardClass || ""}`;
+        card.onclick = () => openLightboxByIndex(idx);
+
+        const catLabel = isBm ? plate.catBm : plate.catEn;
+        const titleLabel = isBm ? plate.titleBm : plate.titleEn;
+        const subLabel = isBm ? plate.subBm : plate.subEn;
+
+        card.innerHTML = `
+          <div class="plate-10-img">
+            <img src="${plate.img}" alt="${titleLabel}" />
+          </div>
+          <div class="plate-10-meta">
+            <span>${plate.code}</span>
+            <span>${catLabel}</span>
+          </div>
+          <div class="plate-10-caption">${titleLabel}</div>
+          <div class="plate-10-sub">${subLabel}</div>
+        `;
+        grid.appendChild(card);
+        shown++;
+      });
+    }
+
+    function filterPlates(filterKey, btnEl) {
+      currentFilter = filterKey;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active-filter"));
+      if (btnEl) btnEl.classList.add("active-filter");
+      renderTenCollage();
+    }
+
+    function openLightboxByIndex(idx) {
+      lightboxIndex = idx;
+      populateLightbox(idx);
+      document.getElementById("lightboxOverlay").classList.add("open");
+    }
+
+    function stepLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + tenPlates.length) % tenPlates.length;
+      populateLightbox(lightboxIndex);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxOverlay").classList.remove("open");
+    }
+
+    function populateLightbox(idx) {
+      const plate = tenPlates[idx];
+      if (!plate) return;
+      const isBm = currentLang === "bm";
+      document.getElementById("lbPlateCode").textContent = `${plate.code} / ${tenPlates.length}`;
+      document.getElementById("lbImage").src = plate.img;
+      document.getElementById("lbImage").alt = isBm ? plate.titleBm : plate.titleEn;
+      document.getElementById("lbCategory").textContent = isBm ? plate.catBm : plate.catEn;
+      document.getElementById("lbTitle").textContent = isBm ? plate.titleBm : plate.titleEn;
+      document.getElementById("lbDesc").textContent = isBm ? plate.descBm : plate.descEn;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+      document.getElementById("btnEn").classList.toggle("active-lang", lang === "en");
+      document.getElementById("btnBm").classList.toggle("active-lang", lang === "bm");
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      renderTenCollage();
+      if (document.getElementById("lightboxOverlay").classList.contains("open")) {
+        populateLightbox(lightboxIndex);
+      }
+      updateClockAndGreeting();
+    }
+
+    function changeFontSize(delta) {
+      currentFontScale = Math.min(1.32, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale);
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById("greetingText");
+      const clockEl = document.getElementById("liveClock");
+      let greeting = "Welcome";
+      if (currentLang === "bm") {
+        greeting = hour < 12 ? "Selamat Pagi" : hour < 18 ? "Selamat Tengah Hari / Petang" : "Selamat Malam";
+      } else {
+        greeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+      }
+      if (greetingEl) greetingEl.textContent = greeting;
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleString(currentLang === "bm" ? "ms-MY" : "en-MY", {
+          weekday: "short", day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClockAndGreeting();
+      setInterval(updateClockAndGreeting, 1000);
+      renderTenCollage();
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+      document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

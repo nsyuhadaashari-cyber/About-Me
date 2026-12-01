@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Education journey, school memories, GPA/CGPA progression, and achievements for IMD318 Individual Project." />
+  <title>Atelier Aura | Education — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       COLOR PALETTE INSPIRED BY REFERENCE IMAGE (SLATE, BLUSH, CREAM, INK)
+       ===================================================================== */
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(15px * var(--font-scale));
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP UTILITY BAR (CLOCK + BM/ENG TOGGLE + A+ / Aa-)
+       ===================================================================== */
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover,
+    .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       MAIN NAVIGATION BAR
+       ===================================================================== */
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after,
+    .nav-group a.active::after {
+      width: 100%;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    /* =====================================================================
+       MOVING TOP BANNER (MARQUEE)
+       ===================================================================== */
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       STEPPED EDUCATION PATH (PRIMARY -> SECONDARY -> DIPLOMA)
+       ===================================================================== */
+    .edu-hero {
+      background: linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 56px 5% 68px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .edu-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-title-block {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .anchor-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .anchor-pill {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-dark);
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      padding: 6px 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .anchor-pill:hover {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    .stepped-path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: end;
+      margin-top: 28px;
+    }
+
+    .step-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 28px 24px;
+      position: relative;
+      transition: var(--transition-smooth);
+      box-shadow: 0 12px 26px rgba(33, 36, 38, 0.06);
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--slate-dark);
+    }
+
+    .step-primary {
+      margin-bottom: 0;
+      border-top: 4px solid var(--blush-main);
+    }
+
+    .step-secondary {
+      margin-bottom: 28px;
+      border-top: 4px solid var(--slate-mid);
+    }
+
+    .step-diploma {
+      margin-bottom: 56px;
+      border-top: 4px solid var(--slate-dark);
+      background: #ffffff;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 400;
+      color: var(--blush-main);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .step-stage-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .step-years {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--taupe-border);
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+    }
+
+    /* =====================================================================
+       IN MEMORIES SECTION (SCHOOL PHOTOS)
+       ===================================================================== */
+    .memories-section {
+      padding: 74px 5%;
+      background-color: var(--cream-bg);
+    }
+
+    .section-heading-wrap {
+      margin-bottom: 34px;
+    }
+
+    .section-kicker-sm {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .memory-polaroid {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 12px 12px 18px;
+      box-shadow: 0 10px 22px rgba(33, 36, 38, 0.06);
+      transition: var(--transition-smooth);
+    }
+
+    .memory-polaroid:hover {
+      transform: translateY(-5px);
+      border-color: var(--slate-dark);
+    }
+
+    .memory-polaroid img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .memory-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-dark);
+      margin-bottom: 3px;
+    }
+
+    .memory-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       DIPLOMA JOURNEY: SEM 1-4 EDITORIAL CARDS + CGPA % BAR PANEL
+       ===================================================================== */
+    .gpa-section {
+      padding: 80px 5%;
+      background: linear-gradient(160deg, var(--slate-dark) 0%, #425357 100%);
+      color: var(--white);
+    }
+
+    .gpa-section .section-kicker-sm {
+      color: var(--blush-soft);
+    }
+
+    .gpa-section .section-heading-serif {
+      color: var(--white);
+    }
+
+    .gpa-editorial-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .sem-ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sem-ledger-card {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--taupe-border);
+      border-left: 4px solid var(--blush-main);
+      padding: 22px 22px 20px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+      transition: var(--transition-smooth);
+    }
+
+    .sem-ledger-card:hover {
+      transform: translateY(-4px);
+      border-left-color: var(--slate-dark);
+    }
+
+    .sem-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sem-badge {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .sem-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: var(--blush-soft);
+      color: var(--ink-dark);
+      padding: 3px 8px;
+      font-weight: 600;
+    }
+
+    .sem-focus-text {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      min-height: 40px;
+    }
+
+    .gpa-cgpa-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--taupe-border);
+    }
+
+    .metric-mini-label {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .metric-mini-val {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    /* Right Panel: CGPA Percentage & Progress Bars */
+    .cgpa-pct-panel {
+      background: rgba(253, 252, 250, 0.08);
+      border: 1px solid rgba(233, 208, 210, 0.45);
+      padding: 28px 26px;
+      box-shadow: inset 0 0 32px rgba(233, 208, 210, 0.06);
+    }
+
+    .cgpa-pct-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 6px;
+    }
+
+    .cgpa-pct-sub {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 24px;
+    }
+
+    .cgpa-pct-item {
+      margin-bottom: 18px;
+    }
+
+    .cgpa-pct-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cgpa-pct-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+    }
+
+    .cgpa-pct-sem {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .cgpa-pct-figure {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--blush-soft);
+    }
+
+    .cgpa-pct-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(233, 208, 210, 0.25);
+      overflow: hidden;
+    }
+
+    .cgpa-pct-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--blush-soft) 0%, var(--blush-main) 100%);
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       ACHIEVEMENTS SECTION (DISTINCTIVE EDITORIAL MONOGRAM CARDS)
+       ===================================================================== */
+    .achievements-section {
+      padding: 78px 5%;
+      background-color: var(--cream-card);
+      border-top: 1px solid var(--taupe-border);
+    }
+
+    .ach-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .ach-column-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--taupe-border);
+      padding: 32px 28px;
+      position: relative;
+    }
+
+    .ach-column-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .ach-roman-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--slate-dark);
+      color: var(--blush-soft);
+      border: 2px solid var(--blush-main);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ach-column-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.15;
+    }
+
+    .ach-column-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .ach-item-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: var(--transition-smooth);
+    }
+
+    .ach-item-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .ach-item-card:hover {
+      border-color: var(--slate-dark);
+      transform: translateX(4px);
+    }
+
+    .ach-idx {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--blush-main);
+      line-height: 1.2;
+    }
+
+    .ach-item-text {
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+    }
+
+    /* =====================================================================
+       PREVIOUS PAGE + BACK TO TOP + NEXT PAGE BAR + FOOTER
+       ===================================================================== */
+    .page-nav-strip {
+      background-color: var(--blush-main);
+      padding: 20px 5%;
+      border-top: 1px solid var(--taupe-border);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .page-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-step-link {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-dark);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+      transition: var(--transition-smooth);
+    }
+
+    .page-step-link:hover {
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .site-footer {
+      background-color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 5% 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .site-footer a {
+      color: var(--blush-soft);
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 980px) {
+      .stepped-path-grid,
+      .gpa-editorial-layout,
+      .ach-columns,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .step-primary,
+      .step-secondary,
+      .step-diploma {
+        margin-bottom: 0;
+      }
+
+      .memories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sem-ledger-grid,
+      .memories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- TOP UTILITY BAR: LIVE CLOCK + BM/ENG TOGGLE + A+ / Aa- -->
+  <div class="utility-strip">
+    <div>
+      <strong id="greetingText">Welcome</strong> &mdash;
+      <span id="liveClock">Loading clock...</span>
+    </div>
+
+    <div class="utility-controls">
+      <button type="button" id="btnEn" class="util-btn active-lang" onclick="setLanguage('en')">ENG</button>
+      <button type="button" id="btnBm" class="util-btn" onclick="setLanguage('bm')">BM</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(0.08)" title="Increase font size">A+</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(-0.08)" title="Decrease font size">Aa-</button>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header class="main-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <ul class="nav-group">
+        <li><a href="index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="biodata.html" data-i18n="navBiodata">Biodata</a></li>
+        <li><a href="education.html" class="active" data-i18n="navEducation">Education</a></li>
+      </ul>
+
+      <a href="index.html" class="brand-logo">
+        SYUHADA
+        <span class="brand-sub" data-i18n="brandSub">IMD318 Personal Website</span>
+      </a>
+
+      <ul class="nav-group">
+        <li><a href="experience.html" data-i18n="navExperience">Experience</a></li>
+        <li><a href="family.html" data-i18n="navFamily">Family</a></li>
+        <li><a href="gallery.html" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MOVING TOP BANNER -->
+  <div class="top-marquee" aria-label="Announcements">
+    <div class="marquee-track">
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- STEPPED EDUCATION PATH (PRIMARY -> SECONDARY -> DIPLOMA) -->
+    <section class="edu-hero">
+      <div class="edu-container">
+        <div class="page-title-block">
+          <div class="page-kicker" data-i18n="eduKicker">Academic Progression &bull; IMD318</div>
+          <h1 class="page-main-title" data-i18n="eduMainTitle">Education</h1>
+
+          <div class="anchor-pills">
+            <a href="#memories-sec" class="anchor-pill" data-i18n="pillMemories">In Memories</a>
+            <a href="#gpa-sec" class="anchor-pill" data-i18n="pillGpa">GPA &amp; CGPA</a>
+            <a href="#achievements-sec" class="anchor-pill" data-i18n="pillAch">Achievements</a>
+          </div>
+        </div>
+
+        <div class="stepped-path-grid">
+          <!-- Step 1: Primary School -->
+          <div class="step-card step-primary">
+            <div class="step-num">01</div>
+            <div class="step-stage-tag" data-i18n="stage1Tag">Foundation</div>
+            <h2 class="step-title" data-i18n="stage1Title">Primary School</h2>
+            <div class="step-years" data-i18n="stage1Years">SK PASIR GUDANG 3 &bull; [2013-2018]</div>
+            <p class="step-desc" data-i18n="stage1Desc">
+              Early learning years building core reading, writing, and classroom discipline before moving up to secondary school.
+            </p>
+          </div>
+
+          <!-- Step 2: Secondary School -->
+          <div class="step-card step-secondary">
+            <div class="step-num">02</div>
+            <div class="step-stage-tag" data-i18n="stage2Tag">Growth &amp; Milestones</div>
+            <h2 class="step-title" data-i18n="stage2Title">Secondary School</h2>
+            <div class="step-years" data-i18n="stage2Years">SMK PASIR GUDANG 3 &bull; [2019-2023]</div>
+            <p class="step-desc" data-i18n="stage2Desc">
+              Years of teamwork, co-curricular participation, school friendships, and preparation for higher education.
+            </p>
+          </div>
+
+          <!-- Step 3: Diploma -->
+          <div class="step-card step-diploma">
+            <div class="step-num">03</div>
+            <div class="step-stage-tag" data-i18n="stage3Tag">Higher Education</div>
+            <h2 class="step-title" data-i18n="stage3Title">Diploma</h2>
+            <div class="step-years" data-i18n="stage3Years">UiTM &bull; Diploma in Information Management (JSI110)</div>
+            <p class="step-desc" data-i18n="stage3Desc">
+              Focused on information management, digital content, web design, records organization, and practical project work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN MEMORIES SECTION (SCHOOL PHOTOS) -->
+    <section id="memories-sec" class="memories-section">
+      <div class="edu-container">
+        <div class="section-heading-wrap">
+          <div class="section-kicker-sm" data-i18n="memKicker">Throwback Moments</div>
+          <h2 class="section-heading-serif" data-i18n="memTitle">In Memories — School Days</h2>
+        </div>
+
+        <div class="memories-grid">
+          <div class="memory-polaroid">
+            <img src="cekolah.jfif" alt="Classroom school memory" />
+            <div class="memory-caption" data-i18n="mem1Caption">5 Ibnu Khaldun's Classroom Friends</div>
+          </div>
+
+          <div class="memory-polaroid">
+            <img src="kemah.jfif" alt="Friends and school activities" />
+            <div class="memory-caption" data-i18n="mem2Caption">SPM Candidates Best Friends</div>
+          </div>
+
+          <div class="memory-polaroid">
+            <img src="mcmc.jfif" alt="Assembly and school event memory" />
+            <div class="memory-caption" data-i18n="mem3Caption">Outreach Program Events</div>
+          </div>
+
+          <div class="memory-polaroid">
+            <img src="mgt.jfif" alt="Graduation and farewell memory" />
+            <div class="memory-caption" data-i18n="mem4Caption">Diploma Part 1 Farewell</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIPLOMA JOURNEY (SEM 1 - SEM 4) + CGPA PERCENTAGE & BAR -->
+    <section id="gpa-sec" class="gpa-section">
+      <div class="edu-container">
+        <div class="section-heading-wrap">
+          <div class="section-kicker-sm" data-i18n="gpaKicker">Diploma Academic Ledger (Sem 1–4)</div>
+          <h2 class="section-heading-serif" data-i18n="gpaTitle">Diploma Journey — GPA &amp; CGPA</h2>
+        </div>
+
+        <div class="gpa-editorial-layout">
+          <!-- Left: Sem 1 to Sem 4 Editorial Cards -->
+          <div class="sem-ledger-grid">
+            <div class="sem-ledger-card">
+              <div class="sem-top-line">
+                <span class="sem-badge" data-i18n="sem1Title">Semester 1</span>
+                <span class="sem-tag" data-i18n="semTag">Completed</span>
+              </div>
+              <p class="sem-focus-text" data-i18n="sem1Focus">Foundation &amp; Information Basics</p>
+              <div class="gpa-cgpa-row">
+                <div>
+                  <span class="metric-mini-label">GPA</span>
+                  <span class="metric-mini-val">[3.83]</span>
+                </div>
+                <div style="text-align:right;">
+                  <span class="metric-mini-label">CGPA</span>
+                  <span class="metric-mini-val">[3.83]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sem-ledger-card">
+              <div class="sem-top-line">
+                <span class="sem-badge" data-i18n="sem2Title">Semester 2</span>
+                <span class="sem-tag" data-i18n="semTag">Completed</span>
+              </div>
+              <p class="sem-focus-text" data-i18n="sem2Focus">Information &amp; Library Studies</p>
+              <div class="gpa-cgpa-row">
+                <div>
+                  <span class="metric-mini-label">GPA</span>
+                  <span class="metric-mini-val">[3.67]</span>
+                </div>
+                <div style="text-align:right;">
+                  <span class="metric-mini-label">CGPA</span>
+                  <span class="metric-mini-val">[3.72]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sem-ledger-card">
+              <div class="sem-top-line">
+                <span class="sem-badge" data-i18n="sem3Title">Semester 3</span>
+                <span class="sem-tag" data-i18n="semTag">Completed</span>
+              </div>
+              <p class="sem-focus-text" data-i18n="sem3Focus">IMD235, IMD236 &amp; CTU264</p>
+              <div class="gpa-cgpa-row">
+                <div>
+                  <span class="metric-mini-label">GPA</span>
+                  <span class="metric-mini-val">[3.65]</span>
+                </div>
+                <div style="text-align:right;">
+                  <span class="metric-mini-label">CGPA</span>
+                  <span class="metric-mini-val">[3.71]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sem-ledger-card">
+              <div class="sem-top-line">
+                <span class="sem-badge" data-i18n="sem4Title">Semester 4</span>
+                <span class="sem-tag" data-i18n="semTag">Completed</span>
+              </div>
+              <p class="sem-focus-text" data-i18n="sem4Focus">Cataloging, Systems &amp; Records</p>
+              <div class="gpa-cgpa-row">
+                <div>
+                  <span class="metric-mini-label">GPA</span>
+                  <span class="metric-mini-val">[3.89]</span>
+                </div>
+                <div style="text-align:right;">
+                  <span class="metric-mini-label">CGPA</span>
+                  <span class="metric-mini-val">[3.76]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: CGPA Percentage & Bar Panel -->
+          <div class="cgpa-pct-panel">
+            <h3 class="cgpa-pct-title" data-i18n="pctPanelTitle">CGPA Percentage &amp; Bar</h3>
+            <p class="cgpa-pct-sub" data-i18n="pctPanelSub">
+              Update <code>data-score</code> (0.00–4.00) to automatically calculate percentage &amp; bar width.
+            </p>
+
+            <div class="cgpa-pct-item">
+              <div class="cgpa-pct-header">
+                <span class="cgpa-pct-sem" data-i18n="sem1Title">Semester 1</span>
+                <span class="cgpa-pct-figure">95.8%</span>
+              </div>
+              <div class="cgpa-pct-track">
+                <div class="cgpa-pct-bar" data-score="3.83"></div>
+              </div>
+            </div>
+
+            <div class="cgpa-pct-item">
+              <div class="cgpa-pct-header">
+                <span class="cgpa-pct-sem" data-i18n="sem2Title">Semester 2</span>
+                <span class="cgpa-pct-figure">91.3%</span>
+              </div>
+              <div class="cgpa-pct-track">
+                <div class="cgpa-pct-bar" data-score="3.67"></div>
+              </div>
+            </div>
+
+            <div class="cgpa-pct-item">
+              <div class="cgpa-pct-header">
+                <span class="cgpa-pct-sem" data-i18n="sem3Title">Semester 3</span>
+                <span class="cgpa-pct-figure">97.3%</span>
+              </div>
+              <div class="cgpa-pct-track">
+                <div class="cgpa-pct-bar" data-score="3.65"></div>
+              </div>
+            </div>
+
+            <div class="cgpa-pct-item">
+              <div class="cgpa-pct-header">
+                <span class="cgpa-pct-sem" data-i18n="sem4Title">Semester 4</span>
+                <span class="cgpa-pct-figure">9.3%</span>
+              </div>
+              <div class="cgpa-pct-track">
+                <div class="cgpa-pct-bar" data-score="3.89"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION (DISTINCTIVE MONOGRAM CARDS) -->
+    <section id="achievements-sec" class="achievements-section">
+      <div class="edu-container">
+        <div class="section-heading-wrap" style="text-align:center;">
+          <div class="section-kicker-sm" data-i18n="achKicker">Recognition &amp; Involvement</div>
+          <h2 class="section-heading-serif" data-i18n="achTitle">Achievements &amp; Programs</h2>
+        </div>
+
+        <div class="ach-columns">
+          <!-- Column I: School -->
+          <div class="ach-column-box">
+            <div class="ach-column-head">
+              <div class="ach-roman-seal">I</div>
+              <div>
+                <h3 class="ach-column-title" data-i18n="schAchTitle">School Milestones</h3>
+                <div class="ach-column-sub" data-i18n="schAchSub">Primary &amp; secondary school highlights</div>
+              </div>
+            </div>
+
+            <div class="ach-item-card">
+              <div class="ach-idx">01</div>
+              <div class="ach-item-text" data-i18n="schAch1"><strong>Academic &amp; Exams:</strong> UPSR: 2A, 3B, 1C / UPKK: 8A / SDKA: PANGKAT 1 / SPM: 4A, 3B, 1C, 1D</div>
+            </div>
+            <div class="ach-item-card">
+              <div class="ach-idx">02</div>
+              <div class="ach-item-text" data-i18n="schAch2"><strong>Uniform &amp; Co-Curricular:</strong> Young Intrepreneur Club Secretary / Fire and Rescue Uniform Unit: Secretary, 1st & 3rd places in the Marching Sport Field Competition , Cardiovascullar Running: 2nd places Medal</div>
+            </div>
+            <div class="ach-item-card">
+              <div class="ach-idx">03</div>
+              <div class="ach-item-text" data-i18n="schAch3"><strong>Leadership &amp; Contests:</strong> Resource Centre Prefect [Grade 3-6] / Class Monitor [Form 2 & 3] / Assistant Class Monitor [Form 5]</div>
+            </div>
+          </div>
+
+          <!-- Column II: Diploma & Programs -->
+          <div class="ach-column-box">
+            <div class="ach-column-head">
+              <div class="ach-roman-seal">II</div>
+              <div>
+                <h3 class="ach-column-title" data-i18n="dipAchTitle">Diploma &amp; Programs</h3>
+                <div class="ach-column-sub" data-i18n="dipAchSub">UiTM programs, projects &amp; workshops</div>
+              </div>
+            </div>
+
+            <div class="ach-item-card">
+              <div class="ach-idx">01</div>
+              <div class="ach-item-text" data-i18n="dipAch1"><strong>IMD317 Outreach Program:</strong> Participated in outreach &amp; community activities with a great collaboration with MCMC</div>
+            </div>
+            <div class="ach-item-card">
+              <div class="ach-idx">02</div>
+              <div class="ach-item-text" data-i18n="dipAch2"><strong>BubbleRush System Team:</strong> Collaborated on web workflow &amp; presentation with a group members</div>
+            </div>
+            <div class="ach-item-card">
+              <div class="ach-idx">03</div>
+              <div class="ach-item-text" data-i18n="dipAch3"><strong>Information &amp; Web Work:</strong> Records facility planning, cataloging &amp; IMD318 website</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIOUS PAGE + BACK TO TOP + NEXT PAGE BAR -->
+    <div class="page-nav-strip">
+      <div class="page-nav-inner">
+        <a href="biodata.html" class="page-step-link" data-i18n="prevPage">&larr; Previous Page: Biodata</a>
+        <a href="#top" class="page-step-link" data-i18n="backToTop">&uarr; Back to Top</a>
+        <a href="experience.html" class="page-step-link" data-i18n="nextPage">Next Page: Experience &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPACT FOOTER WITH STATEMENT OF RESPONSIBILITY -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4 data-i18n="footerRespTitle">Statement of Responsibility</h4>
+        <p data-i18n="footerRespText">
+          This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>.
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerAuthTitle">Author &amp; Dates</h4>
+        <p>
+           <a href="mailto:2024694994@student.uitm.edu.my">2024694994@student.uitm.edu.my</a><br />
+          <span data-i18n="createdLabel">Created:</span> Nov 2026 &bull;
+          <span data-i18n="updatedLabel">Updated:</span> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyrightYear">2026</span> Nurul Syuhada.</span>
+      <span>Notepad++ &bull; IMD318</span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: CLOCK, GREETING, BM/ENG TOGGLE, FONT SIZE & CGPA % BARS -->
+  <script>
+    let currentLang = "en";
+    let currentFontScale = 1;
+
+    const translations = {
+      en: {
+        navHome: "Home",
+        navBiodata: "Biodata",
+        navEducation: "Education",
+        navExperience: "Experience",
+        navFamily: "Family",
+        navGallery: "Gallery",
+        brandSub: "IMD318 Personal Editorial",
+        marquee1: "Education Path &bull; Primary, Secondary &amp; Diploma Journey",
+        marquee2: "School Memories, Sem 1–4 GPA/CGPA &amp; Achievements",
+        marquee3: "Hand-Coded in Notepad++ for IMD318 Individual Project",
+        eduKicker: "Academic Progression &bull; IMD318",
+        eduMainTitle: "Education",
+        pillMemories: "In Memories",
+        pillGpa: "GPA &amp; CGPA",
+        pillAch: "Achievements",
+        stage1Tag: "Foundation",
+        stage1Title: "Primary School",
+        stage1Years: "[Primary School Name] &bull; [Years]",
+        stage1Desc: "Early learning years building core reading, writing, and classroom discipline before moving up to secondary school.",
+        stage2Tag: "Growth &amp; Milestones",
+        stage2Title: "Secondary School",
+        stage2Years: "[Secondary School Name] &bull; [Years]",
+        stage2Desc: "Years of teamwork, co-curricular participation, school friendships, and preparation for higher education.",
+        stage3Tag: "Higher Education",
+        stage3Title: "Diploma",
+        stage3Years: "UiTM &bull; Diploma in Information Management (JSI110)",
+        stage3Desc: "Focused on information management, digital content, web design, records organization, and practical project work.",
+        memKicker: "Throwback Moments",
+        memTitle: "In Memories — School Days",
+        mem1Caption: "Classroom Days",
+        mem1Sub: "[Insert school memory note]",
+        mem2Caption: "School Friends",
+        mem2Sub: "[Insert group / event note]",
+        mem3Caption: "School Events",
+        mem3Sub: "[Insert ceremony / activity]",
+        mem4Caption: "Farewell &amp; Milestones",
+        mem4Sub: "[Insert graduation / exam year]",
+        gpaKicker: "Diploma Academic Ledger (Sem 1–4)",
+        gpaTitle: "Diploma Journey — GPA &amp; CGPA",
+        semTag: "Completed",
+        sem1Title: "Semester 1",
+        sem2Title: "Semester 2",
+        sem3Title: "Semester 3",
+        sem4Title: "Semester 4",
+        sem1Focus: "Foundation &amp; Information Basics",
+        sem2Focus: "Information &amp; Library Studies",
+        sem3Focus: "IMD235, IMD236 &amp; CTU264",
+        sem4Focus: "Cataloging, Systems &amp; Records",
+        pctPanelTitle: "CGPA Percentage &amp; Bar",
+        pctPanelSub: "Update <code>data-score</code> (0.00–4.00) to automatically calculate percentage &amp; bar width.",
+        achKicker: "Recognition &amp; Involvement",
+        achTitle: "Achievements &amp; Programs",
+        schAchTitle: "School Milestones",
+        schAchSub: "Primary &amp; secondary school highlights",
+        schAch1: "<strong>Academic &amp; Exams:</strong> [Insert your school exam / academic achievement]",
+        schAch2: "<strong>Uniform &amp; Co-Curricular:</strong> [Insert club, uniform body, or sports event]",
+        schAch3: "<strong>Leadership &amp; Contests:</strong> [Insert school role or competition joined]",
+        dipAchTitle: "Diploma &amp; Programs",
+        dipAchSub: "UiTM programs, projects &amp; workshops",
+        dipAch1: "<strong>IMD317 Outreach Program:</strong> Participated in outreach &amp; community initiative",
+        dipAch2: "<strong>BubbleRush System Team:</strong> Collaborated on web workflow &amp; presentation",
+        dipAch3: "<strong>Information &amp; Web Work:</strong> Records facility planning, cataloging &amp; IMD318 site",
+        prevPage: "&larr; Previous Page: Biodata",
+        backToTop: "&uarr; Back to Top",
+        nextPage: "Next Page: Experience &rarr;",
+        footerRespTitle: "Statement of Responsibility",
+        footerRespText: "This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. Created without ready-made templates.",
+        footerAuthTitle: "Author &amp; Dates",
+        createdLabel: "Created:",
+        updatedLabel: "Updated:"
+      },
+      bm: {
+        navHome: "Utama",
+        navBiodata: "Biodata",
+        navEducation: "Pendidikan",
+        navExperience: "Pengalaman",
+        navFamily: "Keluarga",
+        navGallery: "Galeri",
+        brandSub: "Arkib Peribadi IMD318",
+        marquee1: "Laluan Pendidikan &bull; Sekolah Rendah, Menengah &amp; Diploma",
+        marquee2: "Memori Sekolah, GPA/CGPA Sem 1–4 &amp; Pencapaian",
+        marquee3: "Dikodkan Sendiri dalam Notepad++ untuk Projek Individu IMD318",
+        eduKicker: "Perkembangan Akademik &bull; IMD318",
+        eduMainTitle: "Pendidikan",
+        pillMemories: "Kenangan Sekolah",
+        pillGpa: "GPA &amp; CGPA",
+        pillAch: "Pencapaian",
+        stage1Tag: "Asas Pembelajaran",
+        stage1Title: "Sekolah Rendah",
+        stage1Years: "[Nama Sekolah Rendah] &bull; [Tahun]",
+        stage1Desc: "Tahun awal membentuk asas pembacaan, penulisan, dan disiplin bilik darjah sebelum melangkah ke sekolah menengah.",
+        stage2Tag: "Pematangan &amp; Memori",
+        stage2Title: "Sekolah Menengah",
+        stage2Years: "[Nama Sekolah Menengah] &bull; [Tahun]",
+        stage2Desc: "Tahun penuh kerjasama, penyertaan kokurikulum, persahabatan, dan persiapan ke pengajian tinggi.",
+        stage3Tag: "Pengajian Tinggi",
+        stage3Title: "Diploma",
+        stage3Years: "UiTM &bull; Diploma Pengurusan Maklumat (JSI110)",
+        stage3Desc: "Memberi tumpuan kepada pengurusan maklumat, kandungan digital, reka bentuk web, pengurusan rekod, dan projek praktikal.",
+        memKicker: "Detik Imbas Kembali",
+        memTitle: "In Memories — Zaman Sekolah",
+        mem1Caption: "Suasana Kelas",
+        mem1Sub: "[Masukkan catatan memori sekolah]",
+        mem2Caption: "Rakan Sekolah",
+        mem2Sub: "[Masukkan catatan rakan / aktiviti]",
+        mem3Caption: "Program &amp; Majlis Sekolah",
+        mem3Sub: "[Masukkan majlis / acara sekolah]",
+        mem4Caption: "Kenangan Akhir &amp; Pencapaian",
+        mem4Sub: "[Masukkan tahun tamat / peperiksaan]",
+        gpaKicker: "Rekod Akademik Diploma (Sem 1–4)",
+        gpaTitle: "Perjalanan Diploma — GPA &amp; CGPA",
+        semTag: "Selesai",
+        sem1Title: "Semester 1",
+        sem2Title: "Semester 2",
+        sem3Title: "Semester 3",
+        sem4Title: "Semester 4",
+        sem1Focus: "Asas &amp; Pengenalan Maklumat",
+        sem2Focus: "Pengajian Maklumat &amp; Perpustakaan",
+        sem3Focus: "IMD235, IMD236 &amp; CTU264",
+        sem4Focus: "Pengkatalogan, Sistem &amp; Rekod",
+        pctPanelTitle: "Peratusan &amp; Bar CGPA",
+        pctPanelSub: "Ubah nilai <code>data-score</code> (0.00–4.00) untuk mengira peratusan &amp; lebar bar secara automatik.",
+        achKicker: "Pengiktirafan &amp; Penyertaan",
+        achTitle: "Pencapaian &amp; Program",
+        schAchTitle: "Pencapaian Sekolah",
+        schAchSub: "Detik kejayaan sekolah rendah &amp; menengah",
+        schAch1: "<strong>Akademik &amp; Peperiksaan:</strong> [Masukkan pencapaian peperiksaan / akademik sekolah]",
+        schAch2: "<strong>Kokurikulum &amp; Unit Beruniform:</strong> [Masukkan kelab, unit beruniform, atau sukan]",
+        schAch3: "<strong>Kepimpinan &amp; Pertandingan:</strong> [Masukkan jawatan atau pertandingan yang disertai]",
+        dipAchTitle: "Diploma &amp; Program",
+        dipAchSub: "Program UiTM, projek &amp; bengkel",
+        dipAch1: "<strong>Program Outreach IMD317:</strong> Penglibatan dalam program khidmat &amp; komuniti",
+        dipAch2: "<strong>Pasukan Sistem BubbleRush:</strong> Kerjasama aliran web &amp; pembentangan sistem",
+        dipAch3: "<strong>Kerja Maklumat &amp; Web:</strong> Perancangan pusat rekod, pengkatalogan &amp; laman IMD318",
+        prevPage: "&larr; Halaman Sebelumnya: Biodata",
+        backToTop: "&uarr; Kembali ke Atas",
+        nextPage: "Halaman Seterusnya: Pengalaman &rarr;",
+        footerRespTitle: "Pernyataan Tanggungjawab",
+        footerRespText: "Laman web peribadi ini ditulis dan diselenggara oleh <strong>Nurul Syuhada binti Mohd Ashari</strong> untuk <strong>Projek Individu IMD318</strong>. Dibina tanpa menggunakan templat siap.",
+        footerAuthTitle: "Penulis &amp; Tarikh",
+        createdLabel: "Dicipta:",
+        updatedLabel: "Dikemas kini:"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+      document.getElementById("btnEn").classList.toggle("active-lang", lang === "en");
+      document.getElementById("btnBm").classList.toggle("active-lang", lang === "bm");
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      updateClockAndGreeting();
+    }
+
+    function changeFontSize(delta) {
+      currentFontScale = Math.min(1.32, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale);
+    }
+
+    function animateCgpaPercentageBars() {
+      const bars = document.querySelectorAll(".cgpa-pct-bar");
+      const figures = document.querySelectorAll(".cgpa-pct-figure");
+
+      bars.forEach((bar, idx) => {
+        const score = Math.min(4, Math.max(0, parseFloat(bar.getAttribute("data-score")) || 0));
+        const pct = ((score / 4) * 100).toFixed(1);
+
+        if (figures[idx]) {
+          figures[idx].textContent = pct + "%";
+        }
+
+        setTimeout(() => {
+          bar.style.width = pct + "%";
+        }, 200);
+      });
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById("greetingText");
+      const clockEl = document.getElementById("liveClock");
+
+      let greeting = "Welcome";
+      if (currentLang === "bm") {
+        if (hour < 12) greeting = "Selamat Pagi";
+        else if (hour < 18) greeting = "Selamat Tengah Hari / Petang";
+        else greeting = "Selamat Malam";
+      } else {
+        if (hour < 12) greeting = "Good Morning";
+        else if (hour < 18) greeting = "Good Afternoon";
+        else greeting = "Good Evening";
+      }
+
+      if (greetingEl) greetingEl.textContent = greeting;
+
+      if (clockEl) {
+        const locale = currentLang === "bm" ? "ms-MY" : "en-MY";
+        clockEl.textContent = now.toLocaleString(locale, {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClockAndGreeting();
+      setInterval(updateClockAndGreeting, 1000);
+      animateCgpaPercentageBars();
+
+      const yearEl = document.getElementById("copyrightYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>

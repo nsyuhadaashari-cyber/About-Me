@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Minimalist, modern, and classic personal editorial landing page for Nurul Syuhada — IMD318 Individual Project." />
+  <title>Atelier Aura | Home — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: calc(15px * var(--font-scale)); }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP UTILITY BAR (CLOCK + BM/ENG TOGGLE + A+ / Aa-)
+       ===================================================================== */
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover, .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       MAIN NAVIGATION BAR
+       ===================================================================== */
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 20px; list-style: none; flex-wrap: wrap; }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after, .nav-group a.active::after { width: 100%; }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    /* =====================================================================
+       MOVING TOP BANNER (MARQUEE)
+       ===================================================================== */
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       EDITORIAL COVER HERO (ARCH PORTRAIT + LAYERED MAT + 3D NOTE)
+       ===================================================================== */
+    .home-cover-hero {
+      background:
+        radial-gradient(circle at 85% 22%, rgba(216, 180, 183, 0.38), transparent 45%),
+        radial-gradient(circle at 12% 78%, rgba(85, 103, 107, 0.12), transparent 48%),
+        linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 58px 5% 80px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .home-container { max-width: 1140px; margin: 0 auto; }
+
+    .cover-spread-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .cover-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cover-display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.2vw, 4.45rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .cover-display-title em {
+      font-style: italic;
+      color: var(--slate-dark);
+    }
+
+    .cover-lead-copy {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .cover-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .primary-editorial-btn {
+      background: var(--slate-dark);
+      color: var(--white);
+      border: 1px solid var(--slate-dark);
+      padding: 10px 22px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .primary-editorial-btn:hover {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    .secondary-editorial-btn {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--ink-dark);
+      padding: 10px 20px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .secondary-editorial-btn:hover {
+      background: var(--blush-soft);
+      transform: translateY(-2px);
+    }
+
+    .cover-highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cover-mini-badge {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-top: 3px solid var(--blush-main);
+      padding: 12px 14px;
+      box-shadow: 0 10px 22px rgba(33, 36, 38, 0.05);
+    }
+
+    .cover-mini-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink-dark);
+      line-height: 1.15;
+    }
+
+    .cover-mini-badge span {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Right Visual Composition: Arch Frame + Offset Mat + Floating 3D Card */
+    .cover-visual-composition {
+      position: relative;
+      perspective: 1100px;
+      padding: 12px 12px 24px 18px;
+    }
+
+    .cover-backdrop-frame {
+      position: absolute;
+      inset: 24px 0 0 32px;
+      border: 1.5px solid var(--slate-dark);
+      border-radius: 210px 210px 16px 16px;
+      z-index: 0;
+    }
+
+    .cover-arch-photo {
+      position: relative;
+      z-index: 1;
+      background: var(--cream-card);
+      border: 2px solid var(--blush-main);
+      border-radius: 205px 205px 16px 16px;
+      padding: 10px;
+      box-shadow: 0 24px 46px rgba(33, 36, 38, 0.14);
+      transform: rotateY(-3deg);
+      transition: transform 0.45s ease;
+    }
+
+    .cover-arch-photo:hover {
+      transform: rotateY(0deg) translateY(-4px);
+    }
+
+    .cover-arch-photo img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 195px 195px 10px 10px;
+      display: block;
+    }
+
+    .cover-floating-note {
+      position: relative;
+      z-index: 2;
+      margin-top: -36px;
+      margin-left: -12px;
+      max-width: 270px;
+      background: var(--slate-dark);
+      color: var(--white);
+      border: 1px solid var(--blush-soft);
+      border-left: 4px solid var(--blush-main);
+      padding: 16px 18px;
+      box-shadow: 0 18px 34px rgba(33, 36, 38, 0.22);
+    }
+
+    .cover-floating-note p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.3;
+      color: var(--blush-soft);
+      margin-bottom: 4px;
+    }
+
+    .cover-floating-note span {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* =====================================================================
+       CURATED CHAPTERS / 3D PAGE CARDS SECTION
+       ===================================================================== */
+    .chapters-section {
+      padding: 78px 5%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(233, 208, 210, 0.14), transparent 50%),
+        linear-gradient(160deg, var(--slate-dark) 0%, #415256 100%);
+      color: var(--white);
+    }
+
+    .section-kicker-sm {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      margin-bottom: 26px;
+    }
+
+    .chapters-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1100px;
+    }
+
+    .chapter-3d-card {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--blush-soft);
+      border-top: 4px solid var(--blush-main);
+      padding: 24px 22px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .chapter-3d-card:hover {
+      transform: translateY(-7px) rotateX(4deg);
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.34);
+      border-color: var(--white);
+    }
+
+    .chapter-numeral {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--slate-dark);
+      font-weight: 600;
+    }
+
+    .chapter-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .chapter-card-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .chapter-go-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       EDITORIAL PREVIEW & QUOTE SECTION
+       ===================================================================== */
+    .editorial-note-sec {
+      padding: 76px 5%;
+      background-color: var(--cream-bg);
+    }
+
+    .editorial-feature-box {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-left: 5px solid var(--slate-dark);
+      padding: 28px;
+      box-shadow: 0 16px 32px rgba(33, 36, 38, 0.07);
+    }
+
+    .editorial-side-img {
+      border: 1px solid var(--blush-main);
+      padding: 7px;
+      background: var(--cream-bg);
+    }
+
+    .editorial-side-img img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Minimalist, modern, and classic personal editorial landing page for Nurul Syuhada — IMD318 Individual Project." />
+  <title>Atelier Aura | Home — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: calc(15px * var(--font-scale)); }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP UTILITY BAR (CLOCK + BM/ENG TOGGLE + A+ / Aa-)
+       ===================================================================== */
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover, .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       MAIN NAVIGATION BAR
+       ===================================================================== */
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 20px; list-style: none; flex-wrap: wrap; }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after, .nav-group a.active::after { width: 100%; }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    /* =====================================================================
+       MOVING TOP BANNER (MARQUEE)
+       ===================================================================== */
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       EDITORIAL COVER HERO (ARCH PORTRAIT + LAYERED MAT + 3D NOTE)
+       ===================================================================== */
+    .home-cover-hero {
+      background:
+        radial-gradient(circle at 85% 22%, rgba(216, 180, 183, 0.38), transparent 45%),
+        radial-gradient(circle at 12% 78%, rgba(85, 103, 107, 0.12), transparent 48%),
+        linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 58px 5% 80px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .home-container { max-width: 1140px; margin: 0 auto; }
+
+    .cover-spread-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .cover-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cover-display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.2vw, 4.45rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .cover-display-title em {
+      font-style: italic;
+      color: var(--slate-dark);
+    }
+
+    .cover-lead-copy {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .cover-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .primary-editorial-btn {
+      background: var(--slate-dark);
+      color: var(--white);
+      border: 1px solid var(--slate-dark);
+      padding: 10px 22px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .primary-editorial-btn:hover {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    .secondary-editorial-btn {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--ink-dark);
+      padding: 10px 20px;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .secondary-editorial-btn:hover {
+      background: var(--blush-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Right Visual Composition: Arch Frame + Offset Mat + Floating 3D Card */
+    .cover-visual-composition {
+      position: relative;
+      perspective: 1100px;
+      padding: 12px 12px 24px 18px;
+    }
+
+    .cover-backdrop-frame {
+      position: absolute;
+      inset: 24px 0 0 32px;
+      border: 1.5px solid var(--slate-dark);
+      border-radius: 210px 210px 16px 16px;
+      z-index: 0;
+    }
+
+    .cover-arch-photo {
+      position: relative;
+      z-index: 1;
+      background: var(--cream-card);
+      border: 2px solid var(--blush-main);
+      border-radius: 205px 205px 16px 16px;
+      padding: 10px;
+      box-shadow: 0 24px 46px rgba(33, 36, 38, 0.14);
+      transform: rotateY(-3deg);
+      transition: transform 0.45s ease;
+    }
+
+    .cover-arch-photo:hover {
+      transform: rotateY(0deg) translateY(-4px);
+    }
+
+    .cover-arch-photo img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 195px 195px 10px 10px;
+      display: block;
+    }
+
+    .cover-floating-note {
+      position: relative;
+      z-index: 2;
+      margin-top: -36px;
+      margin-left: -12px;
+      max-width: 270px;
+      background: var(--slate-dark);
+      color: var(--white);
+      border: 1px solid var(--blush-soft);
+      border-left: 4px solid var(--blush-main);
+      padding: 16px 18px;
+      box-shadow: 0 18px 34px rgba(33, 36, 38, 0.22);
+    }
+
+    .cover-floating-note p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.3;
+      color: var(--blush-soft);
+      margin-bottom: 4px;
+    }
+
+    .cover-floating-note span {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* =====================================================================
+       CURATED CHAPTERS / 3D PAGE CARDS SECTION
+       ===================================================================== */
+    .chapters-section {
+      padding: 78px 5%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(233, 208, 210, 0.14), transparent 50%),
+        linear-gradient(160deg, var(--slate-dark) 0%, #415256 100%);
+      color: var(--white);
+    }
+
+    .section-kicker-sm {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      margin-bottom: 26px;
+    }
+
+    .chapters-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1100px;
+    }
+
+    .chapter-3d-card {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--blush-soft);
+      border-top: 4px solid var(--blush-main);
+      padding: 24px 22px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .chapter-3d-card:hover {
+      transform: translateY(-7px) rotateX(4deg);
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.34);
+      border-color: var(--white);
+    }
+
+    .chapter-numeral {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--slate-dark);
+      font-weight: 600;
+    }
+
+    .chapter-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .chapter-card-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .chapter-go-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       EDITORIAL PREVIEW & QUOTE SECTION
+       ===================================================================== */
+    .editorial-note-sec {
+      padding: 76px 5%;
+      background-color: var(--cream-bg);
+    }
+
+    .editorial-feature-box {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-left: 5px solid var(--slate-dark);
+      padding: 28px;
+      box-shadow: 0 16px 32px rgba(33, 36, 38, 0.07);
+    }
+
+    .editorial-side-img {
+      border: 1px solid var(--blush-main);
+      padding: 7px;
+      background: var(--cream-bg);
+    }
+
+    .editorial-side-img img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-quote-big {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.3;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+
+    .editorial-quote-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       BACK TO TOP + NEXT PAGE BAR + FOOTER
+       ===================================================================== */
+    .page-nav-strip {
+      background-color: var(--blush-main);
+      padding: 20px 5%;
+      border-top: 1px solid var(--taupe-border);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .page-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-step-link {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-dark);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+    }
+
+    .site-footer {
+      background-color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 5% 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .site-footer a { color: var(--blush-soft); text-decoration: none; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 920px) {
+      .cover-spread-grid, .chapters-3d-grid, .editorial-feature-box, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .cover-floating-note { margin-left: 0; margin-top: 14px; max-width: 100%; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- TOP UTILITY BAR -->
+  <div class="utility-strip">
+    <div>
+      <strong id="greetingText">Welcome</strong> &mdash;
+      <span id="liveClock">Loading clock...</span>
+    </div>
+    <div class="utility-controls">
+      <button type="button" id="btnEn" class="util-btn active-lang" onclick="setLanguage('en')">ENG</button>
+      <button type="button" id="btnBm" class="util-btn" onclick="setLanguage('bm')">BM</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(0.08)">A+</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(-0.08)">Aa-</button>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header class="main-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <ul class="nav-group">
+        <li><a href="index.html" class="active" data-i18n="navHome">Home</a></li>
+        <li><a href="biodata.html" data-i18n="navBiodata">Biodata</a></li>
+        <li><a href="education.html" data-i18n="navEducation">Education</a></li>
+      </ul>
+
+      <a href="index.html" class="brand-logo">
+        SYUHADA
+        <span class="brand-sub" data-i18n="brandSub">IMD318 Personal Website</span>
+      </a>
+
+      <ul class="nav-group">
+        <li><a href="experience.html" data-i18n="navExperience">Experience</a></li>
+        <li><a href="family.html" data-i18n="navFamily">Family</a></li>
+        <li><a href="gallery.html" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MOVING TOP BANNER -->
+  <div class="top-marquee" aria-label="Announcements">
+    <div class="marquee-track">
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- EDITORIAL COVER HERO -->
+    <section class="home-cover-hero">
+      <div class="home-container">
+        <div class="cover-spread-grid">
+          <div>
+            <div class="cover-kicker" data-i18n="covKicker">IMD318 Individual Project &bull; Personal Website</div>
+            <h1 class="cover-display-title" data-i18n="covTitle">
+              NURUL <em>SYUHADA</em>
+            </h1>
+            <p class="cover-lead-copy" data-i18n="covLead">
+              A personal editorial space shaped with classic typography, quiet blush and slate tones, and hand-crafted layouts—bringing together biodata, education, experience, family, gallery, and contact.
+            </p>
+
+            <div class="cover-cta-row">
+              <a href="biodata.html" class="primary-editorial-btn" data-i18n="btnStart">Explore Biodata &rarr;</a>
+              <a href="gallery.html" class="secondary-editorial-btn" data-i18n="btnGallery">View 10 Cute Picture Gallery</a>
+            </div>
+          </div>
+
+          <div class="cover-visual-composition">
+            <div class="cover-backdrop-frame" aria-hidden="true"></div>
+            <div class="cover-arch-photo">
+              <img
+                src="me.jfif"
+                alt="Editorial portrait inside arched frame"
+              />
+            </div>
+            <div class="cover-floating-note">
+              <p data-i18n="floatQuote">“Growing quitely, loving deeply, and living gratefully.”</p>
+              <span data-i18n="floatTag">Editorial Cover &bull; @syuhadaashari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED CHAPTERS / 3D PAGE CARDS -->
+    <section class="chapters-section">
+      <div class="home-container">
+        <div class="section-kicker-sm" data-i18n="chKicker">Inside This Website</div>
+        <h2 class="section-heading-serif" style="color:var(--white);" data-i18n="chTitle">Curated Pages</h2>
+
+        <div class="chapters-3d-grid">
+          <a href="biodata.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">I</div>
+              <h3 class="chapter-card-title" data-i18n="c1Title">Biodata</h3>
+              <p class="chapter-card-desc" data-i18n="c1Desc">My personal traits, life motto, favourite playlist Spotify, favourite movies, and hobbies.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+
+          <a href="education.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">II</div>
+              <h3 class="chapter-card-title" data-i18n="c2Title">Education</h3>
+              <p class="chapter-card-desc" data-i18n="c2Desc">Academic journey from school roots to Diploma in Information Management at UiTM Campus Segamat, Johor.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+
+          <a href="experience.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">III</div>
+              <h3 class="chapter-card-title" data-i18n="c3Title">Experience</h3>
+              <p class="chapter-card-desc" data-i18n="c3Desc">Two work experiences on a timeline, internship path, and core skills.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+
+          <a href="family.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">IV</div>
+              <h3 class="chapter-card-title" data-i18n="c4Title">Family</h3>
+              <p class="chapter-card-desc" data-i18n="c4Desc">My precious family, Love letter, and Raya memories.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+
+          <a href="gallery.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">V</div>
+              <h3 class="chapter-card-title" data-i18n="c5Title">Gallery</h3>
+              <p class="chapter-card-desc" data-i18n="c5Desc">Ten cute photos with a thousand memories behind it.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+
+          <a href="contact.html" class="chapter-3d-card">
+            <div>
+              <div class="chapter-numeral">VI</div>
+              <h3 class="chapter-card-title" data-i18n="c6Title">Contact</h3>
+              <p class="chapter-card-desc" data-i18n="c6Desc">Three copyable arches, Google Form questions, GitHub, zoomable map &amp; thank-you quote.</p>
+            </div>
+            <span class="chapter-go-link" data-i18n="openLink">Open Page &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL OPENING NOTE -->
+    <section class="editorial-note-sec">
+      <div class="home-container">
+        <div class="editorial-feature-box">
+          <div class="editorial-side-img">
+            <img
+              src="bunga.png"
+              alt="Minimalist classic editorial detail"
+            />
+          </div>
+          <div>
+            <div class="section-kicker-sm" style="color:var(--slate-dark);" data-i18n="edKicker">Welcome Note</div>
+            <p class="editorial-quote-big" data-i18n="edQuote">
+              “Good design feels calm on the surface yet thoughtful in every corner.”
+            </p>
+            <p class="editorial-quote-sub" data-i18n="edSub">
+              Built as an individual project for IMD318—combining clean structure, gentle contrast, and interactive details so every page feels personal rather than generic.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK TO TOP + NEXT PAGE BAR -->
+    <div class="page-nav-strip">
+      <div class="page-nav-inner">
+        <a href="#top" class="page-step-link" data-i18n="backToTop">&uarr; Back to Top</a>
+        <a href="biodata.html" class="page-step-link" data-i18n="nextPage">Next Page: Biodata &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4 data-i18n="footerRespTitle">Statement of Responsibility</h4>
+        <p data-i18n="footerRespText">
+          This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. 
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerAuthTitle">Author &amp; Dates</h4>
+        <p>
+           <a href="mailto:2024694994@student.uitm.edu.my">2024694994@student.uitm.edu.my</a><br />
+          <span data-i18n="createdLabel">Created:</span> Nov 2026 &bull;
+          <span data-i18n="updatedLabel">Updated:</span> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyrightYear">2026</span> Nurul Syuhada.</span>
+      <span>IMD318</span>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = "en";
+    let currentFontScale = 1;
+
+    const translations = {
+      en: {
+        navHome: "Home", navBiodata: "Biodata", navEducation: "Education",
+        navExperience: "Experience", navFamily: "Family", navGallery: "Gallery", navContact: "Contact",
+        brandSub: "IMD318 Personal Editorial",
+        marquee1: "Atelier Aura &bull; Minimalist, Modern &amp; Classic Personal Archive",
+        marquee2: "Switch ENG / BM &bull; Adjust Font Size A+ / Aa- &bull; Explore Every Chapter",
+        marquee3: "Hand-Coded in Notepad++ for IMD318 Individual Project",
+        covKicker: "IMD318 Individual Project &bull; Personal Archive",
+        covTitle: "Nurul <em>Syuhada</em><br />Visual Journal",
+        covLead: "A personal editorial space shaped with classic typography, quiet blush and slate tones, and hand-crafted layouts—bringing together biodata, education, experience, family, gallery, and contact.",
+        btnStart: "Explore Biodata &rarr;", btnGallery: "View 10-Plate Gallery",
+        floatQuote: "“Simplicity with warmth—every detail given room to breathe.”",
+        floatTag: "Editorial Cover &bull; @syuhadaashari",
+        chKicker: "Inside This Archive", chTitle: "Curated Pages",
+        c1Title: "Biodata", c1Desc: "3D personal traits, life motto, spinning Spotify vinyl CD, movies, and hobbies.",
+        c2Title: "Education", c2Desc: "Academic journey from school roots to Diploma in Information Management at UiTM.",
+        c3Title: "Experience", c3Desc: "Two work experiences on a 3D animated timeline, internship note, and core skills.",
+        c4Title: "Family", c4Desc: "Ibu &amp; Ayah, six siblings in a 3D stage with mini book, love letter, and Raya strips.",
+        c5Title: "Gallery", c5Desc: "Ten curated photos arranged in an asymmetric collage with full-size lightbox view.",
+        c6Title: "Contact", c6Desc: "Three copyable arches, Google Form questions, GitHub &amp; Instagram, zoomable map &amp; thank-you quote.",
+        openLink: "Open Page &rarr;",
+        edKicker: "Welcome Note",
+        edQuote: "“Good design feels calm on the surface yet thoughtful in every corner.”",
+        edSub: "Built as an individual project for IMD318—combining clean structure, gentle contrast, and interactive details so every page feels personal rather than generic.",
+        backToTop: "&uarr; Back to Top", nextPage: "Next Page: Biodata &rarr;",
+        footerRespTitle: "Statement of Responsibility",
+        footerRespText: "This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. Created without ready-made templates.",
+        footerAuthTitle: "Author &amp; Dates", createdLabel: "Created:", updatedLabel: "Updated:"
+      },
+      bm: {
+        navHome: "Utama", navBiodata: "Biodata", navEducation: "Pendidikan",
+        navExperience: "Pengalaman", navFamily: "Keluarga", navGallery: "Galeri", navContact: "Hubungi",
+        brandSub: "Arkib Peribadi IMD318",
+        marquee1: "Atelier Aura &bull; Arkib Peribadi Minimalis, Moden &amp; Klasik",
+        marquee2: "Tukar ENG / BM &bull; Laras Saiz Fon A+ / Aa- &bull; Terokai Setiap Halaman",
+        marquee3: "Dikodkan Sendiri dalam Notepad++ untuk Projek Individu IMD318",
+        covKicker: "Projek Individu IMD318 &bull; Arkib Peribadi",
+        covTitle: "Jurnal Visual<br />Nurul <em>Syuhada</em>",
+        covLead: "Ruang editorial peribadi dengan tipografi klasik, rona blush dan slate yang tenang, serta reka letak buatan sendiri—menghimpunkan biodata, pendidikan, pengalaman, keluarga, galeri, dan hubungi.",
+        btnStart: "Terokai Biodata &rarr;", btnGallery: "Lihat Galeri 10 Gambar",
+        floatQuote: "“Kesederhanaan yang hangat—setiap perincian diberi ruang untuk bernafas.”",
+        floatTag: "Halaman Utama &bull; @syuhadaashari",
+        chKicker: "Di Dalam Arkib Ini", chTitle: "Halaman Pilihan",
+        c1Title: "Biodata", c1Desc: "Sifat peribadi 3D, moto hidup, piring vinyl Spotify, filem, dan hobi.",
+        c2Title: "Pendidikan", c2Desc: "Perjalanan akademik dari bangku sekolah ke Diploma Pengurusan Maklumat UiTM.",
+        c3Title: "Pengalaman", c3Desc: "Dua pengalaman kerja pada garis masa animasi 3D, latihan industri, dan kemahiran.",
+        c4Title: "Keluarga", c4Desc: "Ibu &amp; Ayah, enam adik-beradik pentas 3D bersama mini book, surat cinta, dan jalur Raya.",
+        c5Title: "Galeri", c5Desc: "Sepuluh gambar pilihan dalam kolaj asimetri lengkap dengan paparan penuh.",
+        c6Title: "Hubungi", c6Desc: "Tiga kubah boleh salin, persoalan Google Form, GitHub &amp; Instagram, peta zum &amp; ucapan.",
+        openLink: "Buka Halaman &rarr;",
+        edKicker: "Catatan Aluan",
+        edQuote: "“Reka bentuk yang baik terasa tenang pada pandangan pertama namun teliti pada setiap sudut.”",
+        edSub: "Dibina sebagai projek individu IMD318—menggabungkan struktur bersih, kontras lembut, dan perincian interaktif agar terasa lebih peribadi.",
+        backToTop: "&uarr; Kembali ke Atas", nextPage: "Halaman Seterusnya: Biodata &rarr;",
+        footerRespTitle: "Pernyataan Tanggungjawab",
+        footerRespText: "Laman web peribadi ini ditulis dan diselenggara oleh <strong>Nurul Syuhada binti Mohd Ashari</strong> untuk <strong>Projek Individu IMD318</strong>. Dibina tanpa menggunakan templat siap.",
+        footerAuthTitle: "Penulis &amp; Tarikh", createdLabel: "Dicipta:", updatedLabel: "Dikemas kini:"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+      document.getElementById("btnEn").classList.toggle("active-lang", lang === "en");
+      document.getElementById("btnBm").classList.toggle("active-lang", lang === "bm");
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      updateClockAndGreeting();
+    }
+
+    function changeFontSize(delta) {
+      currentFontScale = Math.min(1.32, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale);
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById("greetingText");
+      const clockEl = document.getElementById("liveClock");
+      let greeting = "Welcome";
+      if (currentLang === "bm") {
+        greeting = hour < 12 ? "Selamat Pagi" : hour < 18 ? "Selamat Tengah Hari / Petang" : "Selamat Malam";
+      } else {
+        greeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+      }
+      if (greetingEl) greetingEl.textContent = greeting;
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleString(currentLang === "bm" ? "ms-MY" : "en-MY", {
+          weekday: "short", day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClockAndGreeting();
+      setInterval(updateClockAndGreeting, 1000);
+      document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

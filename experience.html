@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Work experience alternating timeline, internship journey, 3D polaroid memories, and personal skills growth for IMD318 Individual Project." />
+  <title>Atelier Aura | Experience — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       COLOR PALETTE INSPIRED BY REFERENCE IMAGE (SLATE, BLUSH, CREAM, INK)
+       ===================================================================== */
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(15px * var(--font-scale));
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP UTILITY BAR (CLOCK + BM/ENG TOGGLE + A+ / Aa-)
+       ===================================================================== */
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover,
+    .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       MAIN NAVIGATION BAR
+       ===================================================================== */
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after,
+    .nav-group a.active::after {
+      width: 100%;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    /* =====================================================================
+       MOVING TOP BANNER (MARQUEE)
+       ===================================================================== */
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       PAGE HEADER & ALTERNATING LEFT-RIGHT WORK TIMELINE + 2 PHOTOS
+       ===================================================================== */
+    .exp-hero {
+      background: linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 56px 5% 74px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .exp-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-title-block {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .anchor-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .anchor-pill {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-dark);
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      padding: 6px 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .anchor-pill:hover {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    .section-heading-wrap {
+      margin-bottom: 34px;
+    }
+
+    .section-kicker-sm {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    /* Creative Left-Right Editorial Timeline */
+    .alt-timeline {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto 44px;
+      padding: 10px 0;
+    }
+
+    .alt-timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--slate-dark) 0%, var(--blush-main) 50%, var(--slate-dark) 100%);
+    }
+
+    .tl-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 34px;
+    }
+
+    .tl-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-node {
+      position: absolute;
+      left: 50%;
+      top: 28px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--blush-soft);
+      border: 3px solid var(--slate-dark);
+      transform: translateX(-50%);
+      z-index: 2;
+      box-shadow: 0 0 0 5px rgba(253, 252, 250, 0.85);
+    }
+
+    .tl-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 24px 26px;
+      box-shadow: 0 14px 28px rgba(33, 36, 38, 0.07);
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--slate-dark);
+    }
+
+    /* Left item sits in column 1 */
+    .tl-row.tl-left .tl-card {
+      grid-column: 1;
+      margin-right: 38px;
+      border-right: 4px solid var(--slate-dark);
+    }
+
+    /* Right item sits in column 2 */
+    .tl-row.tl-right .tl-card {
+      grid-column: 2;
+      margin-left: 38px;
+      border-left: 4px solid var(--blush-main);
+    }
+
+    .tl-date-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: var(--blush-soft);
+      color: var(--ink-dark);
+      padding: 3px 9px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .tl-role-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .tl-company {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--taupe-border);
+    }
+
+    .tl-desc {
+      font-size: 0.87rem;
+      color: var(--ink-dark);
+    }
+
+    /* Two dedicated photo frames inside Work Experience */
+    .work-photos-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .work-photo-frame {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 14px;
+      box-shadow: 0 12px 24px rgba(33, 36, 38, 0.06);
+    }
+
+    .work-photo-frame img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--blush-soft);
+    }
+
+    .work-photo-cap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       INTERNSHIP SECTION + 3D MOVING POLAROID STRIP
+       ===================================================================== */
+    .intern-section {
+      padding: 82px 5%;
+      background: linear-gradient(160deg, var(--slate-dark) 0%, #445559 100%);
+      color: var(--white);
+    }
+
+    .intern-section .section-kicker-sm {
+      color: var(--blush-soft);
+    }
+
+    .intern-section .section-heading-serif {
+      color: var(--white);
+    }
+
+    .intern-split-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .intern-detail-card {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--taupe-border);
+      border-left: 5px solid var(--blush-main);
+      padding: 34px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .work-period-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--blush-soft);
+      color: var(--ink-dark);
+      padding: 3px 9px;
+      font-weight: 600;
+    }
+
+    .intern-org {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .intern-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--taupe-border);
+    }
+
+    .intern-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .intern-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .intern-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--slate-dark);
+    }
+
+    .intern-highlight-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--taupe-border);
+      padding: 14px 16px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--ink-dark);
+    }
+
+    .polaroid-3d-stage {
+      perspective: 1100px;
+      background: rgba(253, 252, 250, 0.07);
+      border: 1px solid rgba(233, 208, 210, 0.4);
+      padding: 26px 22px;
+      overflow: hidden;
+    }
+
+    .polaroid-stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .polaroid-stage-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--blush-soft);
+    }
+
+    .motion-toggle-btn {
+      background: var(--blush-soft);
+      color: var(--ink-dark);
+      border: 1px solid var(--ink-dark);
+      padding: 5px 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .motion-toggle-btn:hover {
+      background: var(--cream-card);
+    }
+
+    .polaroid-track-3d {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      padding: 12px 4px 20px;
+      transform-style: preserve-3d;
+      animation: polaroidDrift 22s linear infinite;
+    }
+
+    .polaroid-3d-stage.paused .polaroid-track-3d,
+    .polaroid-3d-stage:hover .polaroid-track-3d {
+      animation-play-state: paused;
+    }
+
+    @keyframes polaroidDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .elongated-polaroid {
+      width: 185px;
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      padding: 10px 10px 16px;
+      border: 1px solid var(--taupe-border);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      flex-shrink: 0;
+    }
+
+    .elongated-polaroid:nth-child(odd) {
+      transform: rotateY(-8deg) rotateZ(-1.5deg);
+    }
+
+    .elongated-polaroid:nth-child(even) {
+      transform: rotateY(8deg) rotateZ(1.5deg);
+    }
+
+    .elongated-polaroid:hover {
+      transform: translateY(-8px) rotateY(0deg) rotateZ(0deg) scale(1.03);
+      box-shadow: 0 24px 38px rgba(0, 0, 0, 0.36);
+    }
+
+    .elongated-polaroid img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .elongated-cap {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .elongated-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    /* =====================================================================
+       PERSONAL SKILLS GROWTH (3D ICONS + PERCENTAGE & BAR + REFLECTION)
+       ===================================================================== */
+    .skills-growth-section {
+      padding: 78px 5%;
+      background-color: var(--cream-bg);
+    }
+
+    .skills-growth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .skill-growth-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      padding: 24px 24px 22px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .skill-growth-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(85, 103, 107, 0.14);
+      border-color: var(--slate-dark);
+    }
+
+    .skill-3d-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      background: linear-gradient(145deg, var(--blush-soft) 0%, var(--blush-main) 58%, var(--slate-mid) 100%);
+      box-shadow:
+        0 10px 18px rgba(33, 36, 38, 0.16),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 8px rgba(33, 36, 38, 0.22);
+    }
+
+    .skill-growth-body {
+      flex: 1;
+    }
+
+    .skill-growth-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .skill-growth-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .skill-growth-pct {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    .skill-growth-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 10px;
+      background: var(--cream-bg);
+      border: 1px solid var(--taupe-border);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--slate-dark) 0%, var(--blush-main) 100%);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reflection-strip {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-left: 4px solid var(--slate-dark);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .reflection-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .reflection-copy {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      max-width: 720px;
+    }
+
+    /* =====================================================================
+       PREVIOUS PAGE + BACK TO TOP + NEXT PAGE BAR + FOOTER
+       ===================================================================== */
+    .page-nav-strip {
+      background-color: var(--blush-main);
+      padding: 20px 5%;
+      border-top: 1px solid var(--taupe-border);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .page-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-step-link {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-dark);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+      transition: var(--transition-smooth);
+    }
+
+    .page-step-link:hover {
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .site-footer {
+      background-color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 5% 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .site-footer a {
+      color: var(--blush-soft);
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 980px) {
+      .alt-timeline::before {
+        left: 16px;
+      }
+
+      .tl-row {
+        grid-template-columns: 1fr;
+        padding-left: 42px;
+      }
+
+      .tl-node {
+        left: 16px;
+      }
+
+      .tl-row.tl-left .tl-card,
+      .tl-row.tl-right .tl-card {
+        grid-column: 1;
+        margin-left: 0;
+        margin-right: 0;
+        border-right: 1px solid var(--taupe-border);
+        border-left: 4px solid var(--slate-dark);
+      }
+
+      .work-photos-row,
+      .intern-split-layout,
+      .skills-growth-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- TOP UTILITY BAR: LIVE CLOCK + BM/ENG TOGGLE + A+ / Aa- -->
+  <div class="utility-strip">
+    <div>
+      <strong id="greetingText">Welcome</strong> &mdash;
+      <span id="liveClock">Loading clock...</span>
+    </div>
+
+    <div class="utility-controls">
+      <button type="button" id="btnEn" class="util-btn active-lang" onclick="setLanguage('en')">ENG</button>
+      <button type="button" id="btnBm" class="util-btn" onclick="setLanguage('bm')">BM</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(0.08)" title="Increase font size">A+</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(-0.08)" title="Decrease font size">Aa-</button>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header class="main-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <ul class="nav-group">
+        <li><a href="index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="biodata.html" data-i18n="navBiodata">Biodata</a></li>
+        <li><a href="education.html" data-i18n="navEducation">Education</a></li>
+      </ul>
+
+      <a href="index.html" class="brand-logo">
+       SYUHADA
+
+        <span class="brand-sub" data-i18n="brandSub">IMD318 Personal Website</span>
+      </a>
+
+      <ul class="nav-group">
+        <li><a href="experience.html" data-i18n="navExperience">Experience</a></li>
+        <li><a href="family.html" data-i18n="navFamily">Family</a></li>
+        <li><a href="gallery.html" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MOVING TOP BANNER -->
+  <div class="top-marquee" aria-label="Announcements">
+    <div class="marquee-track">
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- WORK EXPERIENCE (ALTERNATING LEFT-RIGHT TIMELINE + 2 PHOTO SLOTS) -->
+    <section class="exp-hero">
+      <div class="exp-container">
+        <div class="page-title-block">
+          <div class="page-kicker" data-i18n="expKicker">Journey &amp; Practice &bull; IMD318</div>
+          <h1 class="page-main-title" data-i18n="expMainTitle">Experience</h1>
+
+          <div class="anchor-pills">
+            <a href="#work-sec" class="anchor-pill" data-i18n="pillWork">Work Experience</a>
+            <a href="#intern-sec" class="anchor-pill" data-i18n="pillIntern">Internship</a>
+            <a href="#skills-sec" class="anchor-pill" data-i18n="pillSkills">Skills Growth</a>
+          </div>
+        </div>
+
+        <div id="work-sec" class="section-heading-wrap">
+          <div class="section-kicker-sm" data-i18n="workKicker">Chronological Stepping Stones</div>
+          <h2 class="section-heading-serif" data-i18n="workTitle">Work Experience</h2>
+        </div>
+
+        <!-- Left - Right Alternating Timeline -->
+        <div class="alt-timeline">
+          <!-- Left Card -->
+          <div class="tl-row tl-left">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-card">
+              <span class="tl-date-tag" data-i18n="work1Period">2024 / 2 Months (April 2024 - May 2024)</span>
+              <h3 class="tl-role-title" data-i18n="work1Title">Part-Time Retail Assistant</h3>
+              <div class="tl-company" data-i18n="work1Place">Norhir Boutique HQ</div>
+              <p class="tl-desc" data-i18n="work1Desc">
+              <li data-i18n="Task1">Welcomed customers and provided assistance in selecting suitable clothing, sizes, and styles.</li>
+			  <li data-i18n="Task1">Arranged, folded, and displayed clothing items to maintain an organized and attractive store layout.</li>
+			  <li data-i18n="Task1">Assisted in receiving new stocked, checking items, and arranging merchandise displays.</li>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Card -->
+          <div class="tl-row tl-right">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-card">
+              <span class="tl-date-tag" data-i18n="work2Period">2024 / 1 Month (July 2024)</span>
+              <h3 class="tl-role-title" data-i18n="work2Title">Part-Time Barista</h3>
+              <div class="tl-company" data-i18n="work2Place">Tealive Store</div>
+              <p class="tl-desc" data-i18n="work2Desc">
+              <li data-i18n="Task1">Took customer orders and handled payment transactions.</li> 
+			  <li data-i18n="Task1">Maintained cleanliness and hygiene in the beverage preparation area.</li>
+			  <li data-i18n="Task1">Served customers in a friendly and professional manner.</li>
+              </p>
+            </div>
+          </div>
+
+        <!-- Two dedicated photo frames inside Work Experience -->
+        <div class="work-photos-row">
+          <div class="work-photo-frame">
+            <img
+              src="norhir new.jfif"
+              alt="Work experience photo one"
+            />
+            <div class="work-photo-cap">
+              <span data-i18n="workPhoto1Cap">Work Moment 01</span>
+              <span>[Location]</span>
+            </div>
+          </div>
+
+          <div class="work-photo-frame">
+            <img
+              src="tealivee.jfif"
+              alt="Work experience photo two"
+            />
+            <div class="work-photo-cap">
+              <span data-i18n="workPhoto2Cap">Work Moment 02</span>
+              <span>[Location]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP EXPERIENCE + 3D MOVING ELONGATED POLAROID MEMORIES -->
+    <section id="intern-sec" class="intern-section">
+      <div class="exp-container">
+        <div class="section-heading-wrap">
+          <div class="section-kicker-sm" data-i18n="internKicker">Dedicated Training Spotlight</div>
+          <h2 class="section-heading-serif" data-i18n="internTitle">Internship Experience &amp; Memories</h2>
+        </div>
+
+        <div class="intern-split-layout">
+          <!-- Left: Dedicated Internship Spotlight -->
+          <div class="intern-detail-card">
+            <div class="work-period-pill" style="margin-bottom:10px;" data-i18n="internBadge">Internship Spotlight</div>
+            <h3 class="intern-org" data-i18n="internOrg">DYNAC SDN BHD, JOHOR</h3>
+            <div class="intern-meta" data-i18n="internMeta">Enterprise Resource Planning (ERP), Cost Control Department, & Finance Department &bull; [27 July 2026- 18 September 2026]</div>
+
+            <ul class="intern-list">
+              <li data-i18n="internTask1">Assisted with information organization, documentation, and daily administrative workflows.</li>
+              <li data-i18n="internTask2">Collaborated with supervisors and team members on real tasks, reporting, and feedback of trainee.</li>
+              <li data-i18n="internTask3">Practiced workplace punctuality, attention to detail, and clear communication.</li>
+            </ul>
+
+            <div class="intern-highlight-box" data-i18n="internQuote">
+              &ldquo;Every experience brings a lesson, every challenge brings growth, and every moment becomes a memory worth keeping.&rdquo;
+            </div>
+          </div>
+
+          <!-- Right: 3D Moving Elongated Polaroid Strip -->
+          <div class="polaroid-3d-stage" id="polaroidStage">
+            <div class="polaroid-stage-top">
+              <h3 class="polaroid-stage-title" data-i18n="polaroidTitle">Internship Memories (3D)</h3>
+              <button type="button" class="motion-toggle-btn" id="polaroidBtn" onclick="togglePolaroidMotion()" data-i18n="pauseMotion">
+                Pause Motion
+              </button>
+            </div>
+
+            <div class="polaroid-track-3d">
+              <div class="elongated-polaroid">
+                <img src="cik zameer.jfif" alt="Internship memory 1" />
+                <div class="elongated-cap" data-i18n="pol1Cap">First Week</div>
+              </div>
+
+              <div class="elongated-polaroid">
+                <img src="rewang.jfif" alt="Internship memory 2" />
+                <div class="elongated-cap" data-i18n="pol2Cap">Team Desk</div>
+              </div>
+
+              <div class="elongated-polaroid">
+                <img src="kak dayah.jfif" alt="Internship memory 3" />
+                <div class="elongated-cap" data-i18n="pol3Cap">Group Tasks</div>
+              </div>
+
+              <!-- Duplicate Set for seamless infinite scroll -->
+              <div class="elongated-polaroid">
+                <img src="eat.jfif" alt="Internship memory 1" />
+                <div class="elongated-cap" data-i18n="pol1Cap">First Week</div>
+              </div>
+
+              <div class="elongated-polaroid">
+                <img src="kak effe.jfif" alt="Internship memory 2" />
+                <div class="elongated-cap" data-i18n="pol2Cap">Team Desk</div>
+              </div>
+
+              <div class="elongated-polaroid">
+                <img src="kakyan.jfif" alt="Internship memory 3" />
+                <div class="elongated-cap" data-i18n="pol3Cap">Group Tasks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL SKILLS GROWTH (3D ICONS + PERCENTAGE & BAR + REFLECTION) -->
+    <section id="skills-sec" class="skills-growth-section">
+      <div class="exp-container">
+        <div class="section-heading-wrap">
+          <div class="section-kicker-sm" data-i18n="skillsKicker">Evolving Capabilities</div>
+          <h2 class="section-heading-serif" data-i18n="skillsTitle">Personal Skills Growth</h2>
+        </div>
+
+        <div class="skills-growth-grid">
+          <div class="skill-growth-card">
+            <div class="skill-3d-badge" aria-hidden="true">🗂️</div>
+            <div class="skill-growth-body">
+              <div class="skill-growth-top">
+                <h3 class="skill-growth-name" data-i18n="sk1Name">Information &amp; File Organization</h3>
+                <span class="skill-growth-pct">90%</span>
+              </div>
+              <p class="skill-growth-note" data-i18n="sk1Note">Structuring records, folders, and tidy data accurately.</p>
+              <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-growth-card">
+            <div class="skill-3d-badge" aria-hidden="true">💻</div>
+            <div class="skill-growth-body">
+              <div class="skill-growth-top">
+                <h3 class="skill-growth-name" data-i18n="sk2Name">HTML, CSS &amp; Layout Craft</h3>
+                <span class="skill-growth-pct">85%</span>
+              </div>
+              <p class="skill-growth-note" data-i18n="sk2Note">Hand-coding clean editorial pages and visual styling.</p>
+              <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-growth-card">
+            <div class="skill-3d-badge" aria-hidden="true">🤝</div>
+            <div class="skill-growth-body">
+              <div class="skill-growth-top">
+                <h3 class="skill-growth-name" data-i18n="sk3Name">Teamwork &amp; Communication</h3>
+                <span class="skill-growth-pct">88%</span>
+              </div>
+              <p class="skill-growth-note" data-i18n="sk3Note">Coordinating group tasks, presentations, and updates.</p>
+              <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-growth-card">
+            <div class="skill-3d-badge" aria-hidden="true">⏱️</div>
+            <div class="skill-growth-body">
+              <div class="skill-growth-top">
+                <h3 class="skill-growth-name" data-i18n="sk4Name">Time Management &amp; Reliability</h3>
+                <span class="skill-growth-pct">87%</span>
+              </div>
+              <p class="skill-growth-note" data-i18n="sk4Note">Balancing deadlines, shifts, and steady daily progress.</p>
+              <div class="skill-track"><div class="skill-fill" data-width="87%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reflection-strip">
+          <div>
+            <h3 class="reflection-title" data-i18n="refTitle">Growth Takeaway</h3>
+            <p class="reflection-copy" data-i18n="refCopy">
+              Every role and training experience strengthened my patience, attention to detail, and adaptability in new environments.
+            </p>
+          </div>
+          <a href="family.html" class="util-btn" style="text-decoration:none; padding:8px 14px;" data-i18n="refLink">Explore Family &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIOUS PAGE + BACK TO TOP + NEXT PAGE BAR -->
+    <div class="page-nav-strip">
+      <div class="page-nav-inner">
+        <a href="education.html" class="page-step-link" data-i18n="prevPage">&larr; Previous Page: Education</a>
+        <a href="#top" class="page-step-link" data-i18n="backToTop">&uarr; Back to Top</a>
+        <a href="family.html" class="page-step-link" data-i18n="nextPage">Next Page: Family &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPACT FOOTER WITH STATEMENT OF RESPONSIBILITY -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4 data-i18n="footerRespTitle">Statement of Responsibility</h4>
+        <p data-i18n="footerRespText">
+          This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. 
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerAuthTitle">Author &amp; Dates</h4>
+        <p>
+          <a href="mailto:2024694994@student.uitm.edu.my">2024694994@student.uitm.edu.my</a><br />
+          <span data-i18n="createdLabel">Created:</span> Nov 2026 &bull;
+          <span data-i18n="updatedLabel">Updated:</span> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyrightYear">2026</span> Nurul Syuhada.</span>
+      <span>Notepad++ &bull; IMD318</span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: CLOCK, GREETING, BM/ENG TOGGLE, FONT SIZE, POLAROID MOTION & SKILL BARS -->
+  <script>
+    let currentLang = "en";
+    let currentFontScale = 1;
+    let isPolaroidMoving = true;
+
+    const translations = {
+      en: {
+        navHome: "Home",
+        navBiodata: "Biodata",
+        navEducation: "Education",
+        navExperience: "Experience",
+        navFamily: "Family",
+        navGallery: "Gallery",
+        brandSub: "IMD318 Personal Editorial",
+        marquee1: "Experience &bull; Left-Right Work Timeline, Internship &amp; 3D Polaroids",
+        marquee2: "Personal Skills Growth &amp; Practical Reflections",
+        marquee3: "Hand-Coded in Notepad++ for IMD318 Individual Project",
+        expKicker: "Journey &amp; Practice &bull; IMD318",
+        expMainTitle: "Experience",
+        pillWork: "Work Experience",
+        pillIntern: "Internship",
+        pillSkills: "Skills Growth",
+        workKicker: "Chronological Stepping Stones",
+        workTitle: "Work Experience",
+        work1Period: "[Year / Duration]",
+        work1Title: "[Role / Part-Time Position 01]",
+        work1Place: "[Company / Workplace Name]",
+        work1Desc: "Describe your day-to-day responsibilities, customer or team coordination, and practical habits built on the job.",
+        work2Period: "[Year / Duration]",
+        work2Title: "[Role / Project / Service 02]",
+        work2Place: "[Organization / Activity Name]",
+        work2Desc: "Highlight how you handled tasks, organized records or schedules, and worked smoothly with colleagues.",
+        work3Period: "[Year / Duration]",
+        work3Title: "[Additional Role / Freelance / Event]",
+        work3Place: "[Event / Team Name]",
+        work3Desc: "Add any extra event support, digital/admin task, or recent hands-on role that shaped your workflow.",
+        workPhoto1Cap: "Work Moment 01",
+        workPhoto2Cap: "Work Moment 02",
+        internKicker: "Dedicated Training Spotlight",
+        internTitle: "Internship Experience &amp; Memories",
+        internBadge: "Internship Spotlight",
+        internOrg: "[Internship Host Organization / Company]",
+        internMeta: "[Department / Unit] &bull; [Internship Period]",
+        internTask1: "Assisted with information organization, documentation, and daily administrative workflows.",
+        internTask2: "Collaborated with supervisors and team members on real tasks and reporting.",
+        internTask3: "Practiced workplace punctuality, neatness, and clear communication.",
+        internQuote: "&ldquo;Internship turned classroom theory into real-world confidence and steady habits.&rdquo;",
+        polaroidTitle: "Internship Memories (3D)",
+        pauseMotion: isPolaroidMoving ? "Pause Motion" : "Resume Motion",
+        pol1Cap: "First Week",
+        pol1Sub: "[Insert photo note]",
+        pol2Cap: "Team Desk",
+        pol2Sub: "[Insert photo note]",
+        pol3Cap: "Group Tasks",
+        pol3Sub: "[Insert photo note]",
+        skillsKicker: "Evolving Capabilities",
+        skillsTitle: "Personal Skills Growth",
+        sk1Name: "Information &amp; File Organization",
+        sk1Note: "Structuring records, folders, and tidy data accurately.",
+        sk2Name: "HTML, CSS &amp; Layout Craft",
+        sk2Note: "Hand-coding clean editorial pages and visual styling.",
+        sk3Name: "Teamwork &amp; Communication",
+        sk3Note: "Coordinating group tasks, presentations, and updates.",
+        sk4Name: "Time Management &amp; Reliability",
+        sk4Note: "Balancing deadlines, shifts, and steady daily progress.",
+        refTitle: "Growth Takeaway",
+        refCopy: "Every role and training experience strengthened my patience, attention to detail, and adaptability in new environments.",
+        refLink: "Explore Family &rarr;",
+        prevPage: "&larr; Previous Page: Education",
+        backToTop: "&uarr; Back to Top",
+        nextPage: "Next Page: Family &rarr;",
+        footerRespTitle: "Statement of Responsibility",
+        footerRespText: "This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. Created without ready-made templates.",
+        footerAuthTitle: "Author &amp; Dates",
+        createdLabel: "Created:",
+        updatedLabel: "Updated:"
+      },
+      bm: {
+        navHome: "Utama",
+        navBiodata: "Biodata",
+        navEducation: "Pendidikan",
+        navExperience: "Pengalaman",
+        navFamily: "Keluarga",
+        navGallery: "Galeri",
+        brandSub: "Arkib Peribadi IMD318",
+        marquee1: "Pengalaman &bull; Garis Masa Kiri-Kanan, Latihan Industri &amp; Polaroid 3D",
+        marquee2: "Perkembangan Kemahiran Diri &amp; Refleksi Praktikal",
+        marquee3: "Dikodkan Sendiri dalam Notepad++ untuk Projek Individu IMD318",
+        expKicker: "Perjalanan &amp; Praktikal &bull; IMD318",
+        expMainTitle: "Pengalaman",
+        pillWork: "Pengalaman Kerja",
+        pillIntern: "Latihan Industri",
+        pillSkills: "Perkembangan Kemahiran",
+        workKicker: "Langkah Perjalanan Kerja",
+        workTitle: "Pengalaman Kerja",
+        work1Period: "[Tahun / Tempoh]",
+        work1Title: "[Jawatan / Kerja Sambilan 01]",
+        work1Place: "[Nama Syarikat / Tempat Kerja]",
+        work1Desc: "Huraikan tugasan harian, koordinasi pasukan atau pelanggan, serta tabiat kerja yang terbentuk.",
+        work2Period: "[Tahun / Tempoh]",
+        work2Title: "[Jawatan / Projek / Tugasan 02]",
+        work2Place: "[Nama Organisasi / Aktiviti]",
+        work2Desc: "Serlahkan cara anda mengurus tugasan, menyusun rekod atau jadual, serta bekerjasama dengan rakan sekerja.",
+        work3Period: "[Tahun / Tempoh]",
+        work3Title: "[Peranan Tambahan / Acara / Tugasan]",
+        work3Place: "[Nama Acara / Pasukan]",
+        work3Desc: "Tambah tugasan sokongan acara, kerja digital/pentadbiran, atau pengalaman tambahan yang bermakna.",
+        workPhoto1Cap: "Momen Kerja 01",
+        workPhoto2Cap: "Momen Kerja 02",
+        internKicker: "Sorotan Khas Latihan Industri",
+        internTitle: "Pengalaman Latihan Industri &amp; Memori",
+        internBadge: "Sorotan Latihan Industri",
+        internOrg: "[Nama Organisasi / Syarikat Latihan Industri]",
+        internMeta: "[Jabatan / Unit] &bull; [Tempoh Latihan Industri]",
+        internTask1: "Membantu penyusunan maklumat, dokumentasi, dan aliran kerja pentadbiran harian.",
+        internTask2: "Bekerjasama dengan penyelia dan rakan pasukan bagi tugasan serta pelaporan sebenar.",
+        internTask3: "Melatih ketepatan masa, kekemasan kerja, dan komunikasi yang jelas di tempat kerja.",
+        internQuote: "&ldquo;Latihan industri mengubah teori di bilik darjah menjadi keyakinan dan disiplin kerja sebenar.&rdquo;",
+        polaroidTitle: "Memori Latihan Industri (3D)",
+        pauseMotion: isPolaroidMoving ? "Henti Gerakan" : "Sambung Gerakan",
+        pol1Cap: "Minggu Pertama",
+        pol1Sub: "[Masukkan catatan gambar]",
+        pol2Cap: "Ruang Tugasan",
+        pol2Sub: "[Masukkan catatan gambar]",
+        pol3Cap: "Kerja Berpasukan",
+        pol3Sub: "[Masukkan catatan gambar]",
+        skillsKicker: "Kemahiran Yang Berkembang",
+        skillsTitle: "Perkembangan Kemahiran Diri",
+        sk1Name: "Penyusunan Maklumat &amp; Fail",
+        sk1Note: "Menyusun rekod, folder, dan data dengan kemas serta tepat.",
+        sk2Name: "HTML, CSS &amp; Reka Letak",
+        sk2Note: "Menulis kod halaman editorial dan gaya visual secara sendiri.",
+        sk3Name: "Kerjasama Pasukan &amp; Komunikasi",
+        sk3Note: "Menyelaras tugasan berkumpulan, pembentangan, dan makluman.",
+        sk4Name: "Pengurusan Masa &amp; Kebolehpercayaan",
+        sk4Note: "Mengimbangi jadual, tugasan, dan kemajuan harian secara konsisten.",
+        refTitle: "Rumusan Perkembangan",
+        refCopy: "Setiap pengalaman kerja dan latihan mengukuhkan kesabaran, ketelitian, serta keupayaan menyesuaikan diri dalam suasana baharu.",
+        refLink: "Lihat Keluarga &rarr;",
+        prevPage: "&larr; Halaman Sebelumnya: Pendidikan",
+        backToTop: "&uarr; Kembali ke Atas",
+        nextPage: "Halaman Seterusnya: Keluarga &rarr;",
+        footerRespTitle: "Pernyataan Tanggungjawab",
+        footerRespText: "Laman web peribadi ini ditulis dan diselenggara oleh <strong>Nurul Syuhada binti Mohd Ashari</strong> untuk <strong>Projek Individu IMD318</strong>. Dibina tanpa menggunakan templat siap.",
+        footerAuthTitle: "Penulis &amp; Tarikh",
+        createdLabel: "Dicipta:",
+        updatedLabel: "Dikemas kini:"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+
+      document.getElementById("btnEn").classList.toggle("active-lang", lang === "en");
+      document.getElementById("btnBm").classList.toggle("active-lang", lang === "bm");
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      updateClockAndGreeting();
+    }
+
+    function changeFontSize(delta) {
+      currentFontScale = Math.min(1.32, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale);
+    }
+
+    function togglePolaroidMotion() {
+      isPolaroidMoving = !isPolaroidMoving;
+      const stage = document.getElementById("polaroidStage");
+      stage.classList.toggle("paused", !isPolaroidMoving);
+      const btn = document.getElementById("polaroidBtn");
+      btn.textContent = currentLang === "bm"
+        ? (isPolaroidMoving ? "Henti Gerakan" : "Sambung Gerakan")
+        : (isPolaroidMoving ? "Pause Motion" : "Resume Motion");
+    }
+
+    function animateSkillBars() {
+      document.querySelectorAll(".skill-fill").forEach((bar) => {
+        const targetWidth = bar.getAttribute("data-width");
+        setTimeout(() => {
+          bar.style.width = targetWidth;
+        }, 200);
+      });
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById("greetingText");
+      const clockEl = document.getElementById("liveClock");
+
+      let greeting = "Welcome";
+      if (currentLang === "bm") {
+        if (hour < 12) greeting = "Selamat Pagi";
+        else if (hour < 18) greeting = "Selamat Tengah Hari / Petang";
+        else greeting = "Selamat Malam";
+      } else {
+        if (hour < 12) greeting = "Good Morning";
+        else if (hour < 18) greeting = "Good Afternoon";
+        else greeting = "Good Evening";
+      }
+
+      if (greetingEl) greetingEl.textContent = greeting;
+
+      if (clockEl) {
+        const locale = currentLang === "bm" ? "ms-MY" : "en-MY";
+        clockEl.textContent = now.toLocaleString(locale, {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClockAndGreeting();
+      setInterval(updateClockAndGreeting, 1000);
+      animateSkillBars();
+
+      const yearEl = document.getElementById("copyrightYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>

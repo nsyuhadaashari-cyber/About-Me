@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nurul Syuhada binti Mohd Ashari" />
+  <meta name="description" content="Minimalist, modern, and classic biodata page with editorial About Me table, colored life motto, 3D Spotify CD animation, interactive traits, movies, and 3D icon hobbies for IMD318." />
+  <title>Atelier Aura | Biodata — IMD318 Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --slate-dark: #55676b;
+      --slate-mid: #63767b;
+      --blush-main: #d8b4b7;
+      --blush-soft: #e9d0d2;
+      --cream-bg: #f7f4f1;
+      --cream-card: #fdfcfa;
+      --taupe-border: #dfd5d2;
+      --ink-dark: #212426;
+      --ink-muted: #5c6366;
+      --white: #ffffff;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+      --font-scale: 1;
+      --transition-smooth: all 0.35s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: calc(15px * var(--font-scale)); }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP UTILITY BAR
+       ===================================================================== */
+    .utility-strip {
+      background-color: var(--blush-soft);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .utility-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .util-btn {
+      background: var(--cream-card);
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .util-btn:hover, .util-btn.active-lang {
+      background: var(--slate-dark);
+      color: var(--white);
+      border-color: var(--slate-dark);
+    }
+
+    /* =====================================================================
+       MAIN NAVIGATION BAR
+       ===================================================================== */
+    .main-header {
+      background-color: var(--slate-dark);
+      color: var(--white);
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 20px; list-style: none; flex-wrap: wrap; }
+
+    .nav-group a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-group a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--blush-soft);
+      transition: width 0.3s ease;
+    }
+
+    .nav-group a:hover::after, .nav-group a.active::after { width: 100%; }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-top: -2px;
+    }
+
+    /* =====================================================================
+       MOVING TOP BANNER
+       ===================================================================== */
+    .top-marquee {
+      background-color: var(--ink-dark);
+      color: var(--blush-soft);
+      padding: 8px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       HERO & MINIMALIST MODERN CLASSIC "ABOUT ME" TABLE + 3D TABLE ICONS
+       ===================================================================== */
+    .bio-hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(216, 180, 183, 0.35), transparent 45%),
+        linear-gradient(180deg, var(--blush-soft) 0%, var(--cream-bg) 100%);
+      padding: 56px 5% 68px;
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .bio-container { max-width: 1140px; margin: 0 auto; }
+
+    .page-title-block { text-align: center; margin-bottom: 38px; }
+
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .profile-split {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .bio-portrait-frame {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-radius: 190px 190px 12px 12px;
+      padding: 12px;
+      box-shadow: 0 20px 38px rgba(33, 36, 38, 0.1);
+    }
+
+    .bio-portrait-frame img {
+      width: 100%;
+      height: 395px;
+      object-fit: cover;
+      border-radius: 178px 178px 6px 6px;
+      display: block;
+    }
+
+    .about-table-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-top: 4px solid var(--slate-dark);
+      padding: 26px 28px;
+      box-shadow: 0 18px 34px rgba(33, 36, 38, 0.07);
+    }
+
+    .bio-name-heading {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .bio-role-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .about-classic-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--taupe-border);
+    }
+
+    .about-classic-table thead th {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--cream-bg);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .about-classic-table tbody tr {
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-classic-table tbody tr:hover {
+      background-color: rgba(233, 208, 210, 0.28);
+    }
+
+    .about-classic-table tbody tr:hover .table-3d-badge {
+      transform: translateY(-2px) rotate(-4deg) scale(1.06);
+    }
+
+    .about-classic-table tbody th {
+      width: 38%;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      text-align: left;
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--taupe-border);
+      border-left: 3px solid var(--blush-main);
+    }
+
+    .table-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-3d-badge {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--blush-soft), var(--cream-bg));
+      border: 1px solid var(--blush-main);
+      box-shadow: 0 5px 10px rgba(33, 36, 38, 0.12), 0 3px 0 var(--slate-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .about-classic-table tbody td {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--taupe-border);
+      line-height: 1.45;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       CLASSIC COLORED LIFE MOTTO
+       ===================================================================== */
+    .classic-motto-band {
+      padding: 48px 5%;
+      background-color: var(--cream-bg);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .classic-motto-box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--slate-dark) 0%, #48585c 72%, var(--blush-main) 145%);
+      color: var(--white);
+      border: 2px solid var(--blush-soft);
+      padding: 28px 34px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 32px rgba(33, 36, 38, 0.14);
+    }
+
+    .classic-motto-box::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(233, 208, 210, 0.45);
+      pointer-events: none;
+    }
+
+    .classic-motto-label {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      background: var(--blush-soft);
+      padding: 3px 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .classic-motto-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.42rem, 2.4vw, 1.85rem);
+      line-height: 1.4;
+      color: var(--blush-soft);
+    }
+
+    /* =====================================================================
+       PERSONAL TRAITS (INTERACTIVE LIST + 3D SPOTLIGHT CARD)
+       ===================================================================== */
+    .traits-section {
+      padding: 76px 5%;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(233, 208, 210, 0.16), transparent 50%),
+        linear-gradient(160deg, var(--slate-dark) 0%, #415256 100%);
+      color: var(--white);
+    }
+
+    .section-kicker-sm {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.7rem);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .traits-showcase-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .trait-pillar-list { display: grid; gap: 14px; }
+
+    .trait-pillar-item {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--blush-soft);
+      border-left: 5px solid var(--blush-main);
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .trait-pillar-item:hover,
+    .trait-pillar-item.is-selected {
+      transform: translateX(6px);
+      border-left-color: var(--ink-dark);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .trait-pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .trait-pillar-name {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+    }
+
+    .trait-pillar-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--slate-dark);
+      background: var(--blush-soft);
+      padding: 2px 9px;
+    }
+
+    .trait-slim-bar { height: 6px; background: var(--taupe-border); overflow: hidden; }
+
+    .trait-slim-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--slate-dark), var(--blush-main));
+      width: 0;
+      transition: width 1s ease;
+    }
+
+    .trait-spotlight-panel {
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--blush-soft);
+      border-top: 5px solid var(--blush-main);
+      padding: 26px 24px;
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.24);
+      position: sticky;
+      top: 96px;
+    }
+
+    .spotlight-ring-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 3px solid var(--slate-dark);
+      background: var(--blush-soft);
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .trait-spotlight-title {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .trait-spotlight-desc { font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* =====================================================================
+       3D SPOTIFY CD SHOWCASE + MOVIES + 3D CUSTOM ICON HOBBIES
+       ===================================================================== */
+    .lifestyle-section { padding: 76px 5%; background-color: var(--cream-bg); }
+
+    .spotify-3d-banner {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-top: 4px solid var(--slate-dark);
+      padding: 28px;
+      margin-bottom: 42px;
+      box-shadow: 0 16px 32px rgba(33, 36, 38, 0.07);
+    }
+
+    .cd-3d-stage { perspective: 1100px; text-align: center; }
+
+    .cd-3d-disc {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      margin: 10px auto 16px;
+      position: relative;
+      background:
+        conic-gradient(from 30deg, rgba(255,255,255,0.24), transparent 22%, rgba(233,208,210,0.3) 48%, transparent 72%, rgba(255,255,255,0.22)),
+        radial-gradient(circle at center, var(--cream-card) 0 18px, var(--blush-soft) 19px 28px, var(--slate-dark) 29px 32px, #23282a 33px 72px, #353e41 73px 75px, #1d2123 76px 100%);
+      border: 3px solid var(--slate-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      box-shadow: 0 20px 36px rgba(33, 36, 38, 0.24), 0 8px 0 var(--slate-mid);
+      animation: cdSpin3d 8s linear infinite;
+    }
+
+    .cd-3d-disc.paused {
+      animation-play-state: paused;
+      transform: rotateX(18deg) rotateY(-14deg);
+    }
+
+    @keyframes cdSpin3d {
+      0% { transform: rotateX(16deg) rotateY(-12deg) rotateZ(0deg); }
+      50% { transform: rotateX(12deg) rotateY(14deg) rotateZ(180deg); }
+      100% { transform: rotateX(16deg) rotateY(-12deg) rotateZ(360deg); }
+    }
+
+    .cd-3d-hub {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream-bg);
+      border: 2px solid var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .movies-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .movie-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-left: 4px solid var(--slate-dark);
+      padding: 20px;
+      box-shadow: 0 12px 24px rgba(33, 36, 38, 0.06);
+    }
+
+    .movie-title { font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 4px; }
+    .movie-note { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 10px; }
+
+    .movie-embed-box {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--taupe-border);
+      aspect-ratio: 16 / 9;
+      background: var(--ink-dark);
+    }
+
+    .movie-embed-box.active-video { display: block; }
+    .movie-embed-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .hobbies-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1000px;
+    }
+
+    .hobby-3d-card {
+      background: var(--cream-card);
+      border: 1px solid var(--taupe-border);
+      border-top: 4px solid var(--blush-main);
+      padding: 24px 22px;
+      box-shadow: 0 14px 28px rgba(33, 36, 38, 0.07);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hobby-3d-card:hover {
+      transform: translateY(-7px) rotateY(4deg);
+      box-shadow: 0 22px 38px rgba(85, 103, 107, 0.16);
+    }
+
+    .hobby-3d-icon-wrap {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--blush-soft), var(--cream-bg));
+      border: 1px solid var(--blush-main);
+      box-shadow: 0 8px 16px rgba(33, 36, 38, 0.12), 0 4px 0 var(--slate-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: transform 0.35s ease;
+    }
+
+    .hobby-3d-card:hover .hobby-3d-icon-wrap {
+      transform: translateZ(12px) rotate(-4deg) scale(1.05);
+    }
+
+    .hobby-3d-card h4 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 6px; }
+    .hobby-3d-card p { font-size: 0.85rem; color: var(--ink-muted); }
+
+    /* =====================================================================
+       NAV STRIP + FOOTER
+       ===================================================================== */
+    .page-nav-strip {
+      background-color: var(--blush-main);
+      padding: 20px 5%;
+      border-top: 1px solid var(--taupe-border);
+      border-bottom: 1px solid var(--taupe-border);
+    }
+
+    .page-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-step-link {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-dark);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-dark);
+      padding-bottom: 2px;
+    }
+
+    .site-footer {
+      background-color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 5% 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .site-footer a { color: var(--blush-soft); text-decoration: none; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 900px) {
+      .profile-split, .traits-showcase-layout, .spotify-3d-banner, .movies-two-col, .hobbies-3d-grid, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .trait-spotlight-panel { position: static; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- TOP UTILITY BAR -->
+  <div class="utility-strip">
+    <div>
+      <strong id="greetingText">Welcome</strong> &mdash;
+      <span id="liveClock">Loading clock...</span>
+    </div>
+    <div class="utility-controls">
+      <button type="button" id="btnEn" class="util-btn active-lang" onclick="setLanguage('en')">ENG</button>
+      <button type="button" id="btnBm" class="util-btn" onclick="setLanguage('bm')">BM</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(0.08)">A+</button>
+      <button type="button" class="util-btn" onclick="changeFontSize(-0.08)">Aa-</button>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header class="main-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <ul class="nav-group">
+        <li><a href="index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="biodata.html" class="active" data-i18n="navBiodata">Biodata</a></li>
+        <li><a href="education.html" data-i18n="navEducation">Education</a></li>
+      </ul>
+
+      <a href="index.html" class="brand-logo">
+        SYUHADA
+        <span class="brand-sub" data-i18n="brandSub">IMD318 Personal Website</span>
+      </a>
+
+      <ul class="nav-group">
+        <li><a href="experience.html" data-i18n="navExperience">Experience</a></li>
+        <li><a href="family.html" data-i18n="navFamily">Family</a></li>
+        <li><a href="gallery.html" data-i18n="navGallery">Gallery</a></li>
+        <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MOVING TOP BANNER -->
+  <div class="top-marquee" aria-label="Announcements">
+    <div class="marquee-track">
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+      <span class="marquee-item" data-i18n="marquee2">Hello &bull; Welcome To My Personal Website &bull; Explore Every Chapter</span>
+      <span class="marquee-item" data-i18n="marquee3">IMD318 Individual Project</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO + MINIMALIST MODERN CLASSIC "ABOUT ME" TABLE -->
+    <section class="bio-hero">
+      <div class="bio-container">
+        <div class="page-title-block">
+          <div class="page-kicker" data-i18n="bioKicker">About Me &bull; IMD318</div>
+          <h1 class="page-main-title" data-i18n="bioMainTitle">Biodata</h1>
+        </div>
+
+        <div class="profile-split">
+          <div class="bio-portrait-frame">
+            <img
+              src="syu.jfif"
+              alt="Portrait of Nurul Syuhada"
+            />
+          </div>
+
+          <div class="about-table-card">
+            <h2 class="bio-name-heading">NURUL SYUHADA BINTI MOHD ASHARI</h2>
+            <div class="bio-role-line" data-i18n="bioRole">Information Management Student &bull; UiTM</div>
+
+            <table class="about-classic-table" aria-label="About Me Details">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="tblHeadField">Detail</th>
+                  <th scope="col" data-i18n="tblHeadInfo">Information</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <span class="table-label-wrap">
+                      <span class="table-3d-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <rect x="3" y="5" width="18" height="16" rx="3" fill="#d8b4b7" stroke="#212426" stroke-width="1.8"/>
+                          <path d="M3 10H21" stroke="#212426" stroke-width="1.8"/>
+                          <path d="M8 3V7M16 3V7" stroke="#55676b" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span data-i18n="lblCourse">Birth of Date</span>
+                    </span>
+                  </th>
+                  <td data-i18n="valCourse">1 February 2006</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="table-label-wrap">
+                      <span class="table-3d-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="#55676b" stroke="#212426" stroke-width="1.8"/>
+                          <circle cx="12" cy="18" r="1.2" fill="#e9d0d2"/>
+                        </svg>
+                      </span>
+                      <span data-i18n="lblFocus">Phone Number</span>
+                    </span>
+                  </th>
+                  <td data-i18n="valFocus">011-21790842</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="table-label-wrap">
+                      <span class="table-3d-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <path d="M12 21C12 21 19 14.8 19 9.5C19 5.6 15.9 2.5 12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.8 12 21 12 21Z" fill="#d8b4b7" stroke="#212426" stroke-width="1.8"/>
+                          <circle cx="12" cy="9.5" r="2.6" fill="#55676b"/>
+                        </svg>
+                      </span>
+                      <span data-i18n="lblHome">Origin</span>
+                    </span>
+                  </th>
+                  <td data-i18n="valHome">Pasir Gudang, Johor</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="table-label-wrap">
+                      <span class="table-3d-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <path d="M3.5 11.2L12 3.5L20.5 11.2V20.5H14.5V14.5H9.5V20.5H3.5V11.2Z" fill="#e9d0d2" stroke="#212426" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                      <span data-i18n="lblHandle">Home Address</span>
+                    </span>
+                  </th>
+                  <td>No. 5-2, Lorong Sekolah, Jalan Abd Rahman, 84000 Muar, Johor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSIC COLORED LIFE MOTTO -->
+    <section class="classic-motto-band">
+      <div class="classic-motto-box">
+        <div class="classic-motto-label" data-i18n="mottoKicker">Life Motto</div>
+        <p class="classic-motto-quote" data-i18n="mottoQuote">
+          “May the soul stay soft, the heart stay warm, and the days be filled with little moments worth keeping.”
+        </p>
+      </div>
+    </section>
+
+    <!-- PERSONAL TRAITS (INTERACTIVE LIST + 3D SPOTLIGHT CARD) -->
+    <section class="traits-section">
+      <div class="bio-container">
+        <div class="section-kicker-sm" data-i18n="traitKicker">Character &amp; Strengths</div>
+        <h2 class="section-heading-serif" style="color:var(--white);" data-i18n="traitTitle">Personal Traits</h2>
+
+        <div class="traits-showcase-layout">
+          <div class="trait-pillar-list" id="traitPillarsList"></div>
+
+          <div class="trait-spotlight-panel" id="traitSpotlightPanel">
+            <div class="spotlight-ring-badge" id="spotTraitPct">94%</div>
+            <h3 class="trait-spotlight-title" id="spotTraitTitle">Detail-Oriented &amp; Neat</h3>
+            <p class="trait-spotlight-desc" id="spotTraitDesc">
+              Likes clean spacing, balanced colors, and well-structured folders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D SPOTIFY CD SHOWCASE + MOVIES + 3D CUSTOM ICON HOBBIES -->
+    <section class="lifestyle-section">
+      <div class="bio-container">
+        <div class="spotify-3d-banner">
+          <div class="cd-3d-stage">
+            <div class="section-kicker-sm" style="color:var(--slate-dark);" data-i18n="vinylKicker">Comfort Soundtrack</div>
+            <h3 class="movie-title" data-i18n="vinylTitle">Never Skip The Playlist</h3>
+            <div class="cd-3d-disc" id="cd3dDisc">
+              <div class="cd-3d-hub">CD</div>
+            </div>
+            <button type="button" class="util-btn" id="cdSpinBtn" onclick="toggleCd3dSpin()" data-i18n="btnPauseSpin">Pause 3D Spin</button>
+          </div>
+
+          <div>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1rwGbGLDE0AkaH1UgUbufL?utm_source=generator&si=b56719766cea4f45" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3G2DGwJxuTjujZ9sUhBdxI?utm_source=generator&si=3d69b3588da147d0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3jqOKTYh4XH9khpOXQp89Y?utm_source=generator&si=9be0db511c95426f" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="movies-two-col">
+          <div class="movie-card">
+            <h3 class="movie-title" data-i18n="mov1Title">Favourite Movie 01</h3>
+            <p class="movie-note" data-i18n="mov1Note">Kudrat 1968 — A haunting story of fear, faith, and the mysteries that lie beyond the unseen.</p>
+            <button type="button" class="util-btn" onclick="toggleMoviePlayer('moviePlayer1', 'kudrat abbas.mp4')" data-i18n="btnPlayMovie">
+              Play Trailer / Clip
+            </button>
+            <div class="movie-embed-box" id="moviePlayer1"></div>
+          </div>
+
+          <div class="movie-card">
+            <h3 class="movie-title" data-i18n="mov2Title">Favourite Movie 02</h3>
+            <p class="movie-note" data-i18n="mov2Note">Awak Nak Kahwin Dengan Saya Tak — A lighthearted tale of love, laughter, and unexpected romance.</p>
+            <button type="button" class="util-btn" onclick="toggleMoviePlayer('moviePlayer2', 'kawin saya.mp4')" data-i18n="btnPlayMovie">
+              Play Trailer / Clip
+            </button>
+            <div class="movie-embed-box" id="moviePlayer2"></div>
+          </div>
+        </div>
+
+        <div class="section-kicker-sm" style="color:var(--slate-dark);" data-i18n="hobKicker">What I Enjoy</div>
+        <h2 class="section-heading-serif" data-i18n="hobTitle">Hobbies &amp; Creative Pursuits</h2>
+
+        <div class="hobbies-3d-grid">
+          <div class="hobby-3d-card">
+            <div class="hobby-3d-icon-wrap" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <path d="M9 12L18 7L27 12V28H9V12Z" fill="#d8b4b7" stroke="#212426" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M14.5 7.5C14.5 9.8 16.1 11.5 18 11.5C19.9 11.5 21.5 9.8 21.5 7.5" stroke="#55676b" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="18" cy="19" r="3" fill="#55676b"/>
+              </svg>
+            </div>
+            <h4 data-i18n="hob1Title">Outfit &amp; Color Styling</h4>
+            <p data-i18n="hob1Desc">Experimenting with classic silhouettes, soft color harmony, and neat accessories.</p>
+          </div>
+
+          <div class="hobby-3d-card">
+            <div class="hobby-3d-icon-wrap" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="6" y="11" width="24" height="17" rx="3" fill="#e9d0d2" stroke="#212426" stroke-width="2"/>
+                <path d="M12 11L14.5 7.5H21.5L24 11" fill="#55676b" stroke="#212426" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="18" cy="19.5" r="4.8" fill="#55676b" stroke="#212426" stroke-width="1.8"/>
+                <circle cx="18" cy="19.5" r="1.8" fill="#fdfcfa"/>
+              </svg>
+            </div>
+            <h4 data-i18n="hob2Title">Portrait &amp; Tone Editing</h4>
+            <p data-i18n="hob2Desc">Refining lighting, warmth, and editorial mood across everyday snapshots.</p>
+          </div>
+
+          <div class="hobby-3d-card">
+            <div class="hobby-3d-icon-wrap" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="7" y="8" width="22" height="20" rx="3" fill="#55676b" stroke="#212426" stroke-width="2"/>
+                <path d="M13.5 15L10.5 18L13.5 21" stroke="#e9d0d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22.5 15L25.5 18L22.5 21" stroke="#e9d0d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19.5 14L16.5 22" stroke="#d8b4b7" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4 data-i18n="hob3Title">Hand-Crafted Web Design</h4>
+            <p data-i18n="hob3Desc">Writing HTML and CSS by hand in Notepad++ to shape unique visual layouts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION STRIP -->
+    <div class="page-nav-strip">
+      <div class="page-nav-inner">
+        <a href="index.html" class="page-step-link" data-i18n="prevPage">&larr; Previous Page: Home</a>
+        <a href="#top" class="page-step-link" data-i18n="backToTop">&uarr; Back to Top</a>
+        <a href="education.html" class="page-step-link" data-i18n="nextPage">Next Page: Education &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4 data-i18n="footerRespTitle">Statement of Responsibility</h4>
+        <p data-i18n="footerRespText">
+          This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. 
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerAuthTitle">Author &amp; Dates</h4>
+        <p>
+           <a href="mailto:2024694994@student.uitm.edu.my">2024694994@student.uitm.edu.my</a><br />
+          <span data-i18n="createdLabel">Created:</span> Nov 2026 &bull;
+          <span data-i18n="updatedLabel">Updated:</span> 30 Nov 2026
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyrightYear">2026</span> Nurul Syuhada.</span>
+      <span>Notepad++ &bull; IMD318</span>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = "en";
+    let currentFontScale = 1;
+    let isCdSpinning = true;
+    let selectedTraitIdx = 0;
+
+    const traitsList = [
+      {
+        pct: "94%",
+        nameEn: "Detail-Oriented & Neat", nameBm: "Teliti & Kemas",
+        descEn: "Likes clean spacing, balanced colors, and well-structured folders.",
+        descBm: "Menyukai jarak yang bersih, warna seimbang, dan folder tersusun rapi."
+      },
+      {
+        pct: "90%",
+        nameEn: "Creative & Visual", nameBm: "Kreatif & Visual",
+        descEn: "Enjoys styling outfits, editing portraits, and designing distinct layouts.",
+        descBm: "Gemar menggayakan pakaian, menyunting potret, dan mereka bentuk susun atur unik."
+      },
+      {
+        pct: "88%",
+        nameEn: "Calm & Reflective", nameBm: "Tenang & Reflektif",
+        descEn: "Prefers thoughtful pacing, quiet music, and clear step-by-step progress.",
+        descBm: "Mengutamakan rentak berfikir yang tenang, muzik lembut, dan langkah teratur."
+      },
+      {
+        pct: "92%",
+        nameEn: "Dependable Team Member", nameBm: "Rakan Pasukan Komited",
+        descEn: "Committed to fulfilling assigned tasks and supporting group milestones.",
+        descBm: "Komited melunaskan tugasan dan menyokong pencapaian kumpulan."
+      }
+    ];
+
+    const translations = {
+      en: {
+        navHome: "Home", navBiodata: "Biodata", navEducation: "Education",
+        navExperience: "Experience", navFamily: "Family", navGallery: "Gallery", navContact: "Contact",
+        brandSub: "IMD318 Personal Editorial",
+        marquee1: "Biodata &bull; About Me Table, Colored Motto &amp; 3D CD",
+        marquee2: "Interactive Traits &bull; Spotify Playlist, Movies &amp; 3D Hobbies",
+        marquee3: "Hand-Coded in Notepad++ for IMD318 Individual Project",
+        bioKicker: "About Me &bull; IMD318", bioMainTitle: "Biodata",
+        bioRole: "Information Management Student &bull; UiTM",
+        tblHeadField: "Detail", tblHeadInfo: "Information",
+        lblCourse: "Birth of Date", valCourse: "1 February 2006",
+        lblFocus: "Phone Number", valFocus: "011-21790842",
+        lblHome: "Origin", valHome: "Pasir Gudang, Johor",
+        lblHandle: "Home Address",
+        mottoKicker: "Life Motto",
+        mottoQuote: "“Grace in every small step, quiet consistency in every craft.”",
+        traitKicker: "Character &amp; Strengths", traitTitle: "Personal Traits",
+        vinylKicker: "Comfort Soundtrack", vinylTitle: "3D Disc &amp; Playlist",
+        btnPauseSpin: isCdSpinning ? "Pause 3D Spin" : "Resume 3D Spin",
+        mov1Title: "Favourite Movie 01", mov1Note: "Manisnya Cinta Di Cappadocia — a comforting story about growth, quiet resilience, and finding your rhythm.",
+        mov2Title: "Favourite Movie 02", mov2Note: "Awak Nak Kahwin Dengan Saya — warm visuals, memorable moments, and a calm watch after long study hours.",
+        btnPlayMovie: "Play Trailer / Clip",
+        hobKicker: "What I Enjoy", hobTitle: "Hobbies &amp; Creative Pursuits",
+        hob1Title: "Outfit &amp; Color Styling", hob1Desc: "Experimenting with classic silhouettes, soft color harmony, and neat accessories.",
+        hob2Title: "Portrait &amp; Tone Editing", hob2Desc: "Refining lighting, warmth, and editorial mood across everyday snapshots.",
+        hob3Title: "Hand-Crafted Web Design", hob3Desc: "Writing HTML and CSS by hand in Notepad++ to shape unique visual layouts.",
+        prevPage: "&larr; Previous Page: Home", backToTop: "&uarr; Back to Top", nextPage: "Next Page: Education &rarr;",
+        footerRespTitle: "Statement of Responsibility",
+        footerRespText: "This personal website is authored and maintained by <strong>Nurul Syuhada binti Mohd Ashari</strong> for the <strong>IMD318 Individual Project</strong>. Created without ready-made templates.",
+        footerAuthTitle: "Author &amp; Dates", createdLabel: "Created:", updatedLabel: "Updated:"
+      },
+      bm: {
+        navHome: "Utama", navBiodata: "Biodata", navEducation: "Pendidikan",
+        navExperience: "Pengalaman", navFamily: "Keluarga", navGallery: "Galeri", navContact: "Hubungi",
+        brandSub: "Arkib Peribadi IMD318",
+        marquee1: "Biodata &bull; Jadual Tentang Saya, Moto Berwarna &amp; CD 3D",
+        marquee2: "Sifat Interaktif &bull; Senarai Lagu Spotify, Filem &amp; Hobi 3D",
+        marquee3: "Dikodkan Sendiri dalam Notepad++ untuk Projek Individu IMD318",
+        bioKicker: "Tentang Saya &bull; IMD318", bioMainTitle: "Biodata",
+        bioRole: "Pelajar Pengurusan Maklumat &bull; UiTM",
+        tblHeadField: "Perkara", tblHeadInfo: "Butiran",
+        lblCourse: "Tarikh Lahir", valCourse: "1 Februari 2006",
+        lblFocus: "No. Telefon", valFocus: "011-21790842",
+        lblHome: "Asal", valHome: "Pasir Gudang, Johor",
+        lblHandle: "Alamat Rumah",
+        mottoKicker: "Moto Hidup",
+        mottoQuote: "“Kelembutan dalam setiap langkah kecil, ketekalan dalam setiap hasil.”",
+        traitKicker: "Perwatakan &amp; Kekuatan", traitTitle: "Sifat Peribadi",
+        vinylKicker: "Lagu Penenang", vinylTitle: "Cakera 3D &amp; Senarai Lagu",
+        btnPauseSpin: isCdSpinning ? "Henti Putaran 3D" : "Sambung Putaran 3D",
+        mov1Title: "Filem Kegemaran 01", mov1Note: "Manisnya Cinta Di Cappadocia — kisah yang menenangkan tentang kematangan, ketabahan, dan rentak hidup.",
+        mov2Title: "Filem Kegemaran 02", mov2Note: "Awak Nak Kahwin Dengan Saya — visual yang hangat, detik berkesan, dan sesuai ditonton selepas mengulang kaji.",
+        btnPlayMovie: "Mainkan Klip / Treler",
+        hobKicker: "Perkara Yang Diminati", hobTitle: "Hobi &amp; Aktiviti Kreatif",
+        hob1Title: "Gaya Pakaian &amp; Warna", hob1Desc: "Mencuba potongan klasik, harmoni warna lembut, dan aksesori kemas.",
+        hob2Title: "Suntingan Potret &amp; Tona", hob2Desc: "Menghalusi pencahayaan, kehangatan warna, dan mood foto harian.",
+        hob3Title: "Reka Bentuk Web Sendiri", hob3Desc: "Menulis HTML dan CSS dalam Notepad++ untuk menghasilkan reka letak tersendiri.",
+        prevPage: "&larr; Halaman Sebelumnya: Utama", backToTop: "&uarr; Kembali ke Atas", nextPage: "Halaman Seterusnya: Pendidikan &rarr;",
+        footerRespTitle: "Pernyataan Tanggungjawab",
+        footerRespText: "Laman web peribadi ini ditulis dan diselenggara oleh <strong>Nurul Syuhada binti Mohd Ashari</strong> untuk <strong>Projek Individu IMD318</strong>. Dibina tanpa menggunakan templat siap.",
+        footerAuthTitle: "Penulis &amp; Tarikh", createdLabel: "Dicipta:", updatedLabel: "Dikemas kini:"
+      }
+    };
+
+    function renderTraitsShowcase() {
+      const listEl = document.getElementById("traitPillarsList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      const isBm = currentLang === "bm";
+
+      traitsList.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "trait-pillar-item" + (idx === selectedTraitIdx ? " is-selected" : "");
+        div.onclick = () => {
+          selectedTraitIdx = idx;
+          renderTraitsShowcase();
+          updateTraitSpotlight();
+        };
+        const title = isBm ? item.nameBm : item.nameEn;
+        div.innerHTML = `
+          <div class="trait-pillar-head">
+            <span class="trait-pillar-name">${title}</span>
+            <span class="trait-pillar-pct">${item.pct}</span>
+          </div>
+          <div class="trait-slim-bar">
+            <div class="trait-slim-fill" style="width:${item.pct}"></div>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      updateTraitSpotlight();
+    }
+
+    function updateTraitSpotlight() {
+      const active = traitsList[selectedTraitIdx] || traitsList[0];
+      const isBm = currentLang === "bm";
+      document.getElementById("spotTraitPct").textContent = active.pct;
+      document.getElementById("spotTraitTitle").textContent = isBm ? active.nameBm : active.nameEn;
+      document.getElementById("spotTraitDesc").textContent = isBm ? active.descBm : active.descEn;
+    }
+
+    function toggleCd3dSpin() {
+      isCdSpinning = !isCdSpinning;
+      document.getElementById("cd3dDisc").classList.toggle("paused", !isCdSpinning);
+      document.getElementById("cdSpinBtn").textContent = currentLang === "bm"
+        ? (isCdSpinning ? "Henti Putaran 3D" : "Sambung Putaran 3D")
+        : (isCdSpinning ? "Pause 3D Spin" : "Resume 3D Spin");
+    }
+
+    function normalizeYoutubeEmbedUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let clean = rawUrl.trim();
+      const iframeSrcMatch = clean.match(/src=["']([^"']+)["']/i);
+      if (iframeSrcMatch) clean = iframeSrcMatch[1];
+
+      try {
+        const parsed = new URL(clean);
+        let videoId = "";
+        if (parsed.hostname.includes("youtu.be")) {
+          videoId = parsed.pathname.replace("/", "");
+        } else if (parsed.pathname.includes("/embed/")) {
+          videoId = parsed.pathname.split("/embed/")[1].split("/")[0];
+        } else if (parsed.searchParams.get("v")) {
+          videoId = parsed.searchParams.get("v");
+        }
+        if (videoId) {
+          const siParam = parsed.searchParams.get("si");
+          const query = new URLSearchParams();
+          if (siParam) query.set("si", siParam);
+          query.set("autoplay", "1");
+          return `https://www.youtube.com/embed/${videoId}?${query.toString()}`;
+        }
+      } catch (e) {
+        return clean;
+      }
+      return clean;
+    }
+
+    function toggleMoviePlayer(boxId, rawUrl) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (box.classList.contains("active-video")) {
+        box.classList.remove("active-video");
+        box.innerHTML = "";
+      } else {
+        const embedUrl = normalizeYoutubeEmbedUrl(rawUrl);
+        box.classList.add("active-video");
+        box.innerHTML = `<iframe src="${embedUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "bm" ? "ms" : "en";
+      document.getElementById("btnEn").classList.toggle("active-lang", lang === "en");
+      document.getElementById("btnBm").classList.toggle("active-lang", lang === "bm");
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      renderTraitsShowcase();
+      updateClockAndGreeting();
+    }
+
+    function changeFontSize(delta) {
+      currentFontScale = Math.min(1.32, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale);
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      const greetingEl = document.getElementById("greetingText");
+      const clockEl = document.getElementById("liveClock");
+      let greeting = "Welcome";
+      if (currentLang === "bm") {
+        greeting = hour < 12 ? "Selamat Pagi" : hour < 18 ? "Selamat Tengah Hari / Petang" : "Selamat Malam";
+      } else {
+        greeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+      }
+      if (greetingEl) greetingEl.textContent = greeting;
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleString(currentLang === "bm" ? "ms-MY" : "en-MY", {
+          weekday: "short", day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateClockAndGreeting();
+      setInterval(updateClockAndGreeting, 1000);
+      renderTraitsShowcase();
+      document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
